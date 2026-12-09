@@ -341,3 +341,5 @@ sup.cite a:hover{color:var(--red-d);text-decoration:underline}
 @media print{
   .menu-btn,.scrim,.ruler,.site-nav{display:none!important}
 }
+
+.h1-sub{display:block;font-size:.4em;font-weight:600;letter-spacing:.06em;margin-top:.45em;opacity:.8}
