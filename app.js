@@ -1,4 +1,4 @@
-/* 街角解碼：社宅街區記憶地圖（雛形）
+/* 街角解碼：地圖走讀
    資料在 data/points.json，一個地點一筆；新增故事只要加一筆資料，不必改程式。 */
 (function () {
   'use strict';
@@ -17,8 +17,18 @@
     { id: 'Taipei_10K_1966', label: '1966 地形圖', fmt: 'jpg' },
     { id: 'Taipei_aerialphoto_1980_AI', label: '1980 年代航照' }
   ];
+  var ICON = {
+    left: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>',
+    right: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+    layers: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 5-9 5-9-5 9-5zM3 14l9 5 9-5"/></svg>',
+    locate: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>'
+  };
 
-  var map = L.map('map', { zoomControl: true, maxZoom: 19, minZoom: 13 });
+  var narrow = window.matchMedia('(max-width:899px)');
+  var calm = window.matchMedia('(prefers-reduced-motion:reduce)');
+  var map = L.map('map', { zoomControl: false, maxZoom: 19, minZoom: 13 });
+  L.control.zoom({ position: 'topleft', zoomInTitle: '放大', zoomOutTitle: '縮小' }).addTo(map);
+  map.attributionControl.setPrefix(false);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19, attribution: '&copy; OpenStreetMap 貢獻者'
   }).addTo(map);
@@ -29,6 +39,9 @@
     return String(s).replace(/[&<>"]/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
     });
+  };
+  var badge = function (p) {
+    return '<span class="n' + (p.home ? ' home-pin' : '') + '" aria-hidden="true">' + (p.home ? '家' : p.no) + '</span>';
   };
 
   function setLayer(layer) {
@@ -43,6 +56,7 @@
     }
     $('layerName').textContent = layer.id ? layer.label : '今日街道';
     drawChips();
+    syncHash();
   }
 
   function drawChips() {
@@ -54,46 +68,61 @@
       b.setAttribute('aria-pressed', layer === currentLayer);
       b.onclick = function () { setLayer(layer); };
       box.appendChild(b);
+      if (layer === currentLayer && !booting && b.scrollIntoView) {
+        b.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      }
     });
   }
 
   function pinIcon(p) {
-    var cls = 'pin' + (p.home ? ' home' : (p.status === 'open' ? ' open' : ''));
     return L.divIcon({
-      className: '', iconSize: [30, 30], iconAnchor: [15, 30],
-      html: '<div class="' + cls + '"><span>' + (p.home ? '家' : p.no) + '</span></div>'
+      className: '', iconSize: [36, 36], iconAnchor: [18, 36],
+      html: '<div class="pin' + (p.home ? ' home-pin' : '') + '"><span>' + (p.home ? '家' : p.no) + '</span></div>'
     });
   }
 
+  var shown = null;
+  function syncHash() {
+    if (booting || !area) return;
+    var idx = shown ? area.points.indexOf(shown) : -1;
+    var h = '#' + area.id;
+    if (idx >= 0) h += '/' + idx + (currentLayer.id ? '/' + currentLayer.id : '');
+    history.replaceState(null, '', h);
+  }
+
   function showList() {
-    var html = '<div class="card"><div class="no">' + esc(area.name) + '</div>' +
-      '<h2>' + esc(area.title) + '</h2><p>' + esc(area.intro) + '</p><ul class="list">';
+    shown = null;
+    var html = '<div class="card"><h2>' + esc(area.name) + '周邊</h2>' +
+      '<p class="where">' + esc(area.title) + '</p><p>' + esc(area.intro) + '</p><ul class="list">';
     area.points.forEach(function (p, i) {
-      html += '<li><button type="button" data-i="' + i + '"><span class="n">' +
-        (p.home ? '家' : p.no) + '</span>' + esc(p.title) + '</button></li>';
+      html += '<li><button type="button" data-i="' + i + '">' + badge(p) + '<span>' + esc(p.title) + '</span></button></li>';
     });
-    html += '</ul></div>';
+    html += '</ul>';
+    if (area.id === 'jinzhou') {
+      html += '<p class="more">想看這個街區的來龍去脈，請讀<a href="timeline.html">街區脈絡</a>。</p>';
+    }
+    html += '</div>';
     $('card').innerHTML = html;
     Array.prototype.forEach.call($('card').querySelectorAll('button[data-i]'), function (b) {
       b.onclick = function () { showPoint(area.points[+b.dataset.i], true); };
     });
+    syncHash();
   }
 
   function showPoint(p, fly) {
-    var st = p.status === 'open'
-      ? '<span class="status open">待解謎題</span>' : '<span class="status ok">已查證</span>';
-    var html = '<div class="card"><button class="back" type="button">← 回到清單</button>' +
-      '<div class="no">' + (p.home ? '社宅' : '第 ' + p.no + ' 站') + st + '</div>' +
-      '<h2>' + esc(p.title) + '</h2>';
-    if (p.clue) html += '<div class="clue"><b>現場線索　</b>' + esc(p.clue) + '</div>';
+    shown = p;
+    var html = '<div class="card"><button class="back" type="button">' + ICON.left + '回到站點清單</button>' +
+      '<h2>' + badge(p) + '<span><span class="sr-only">' + (p.home ? '社宅：' : '第 ' + p.no + ' 站：') + '</span>' +
+      esc(p.title) + '</span></h2>';
+    if (p.clue) html += '<div class="clue"><b>現場線索</b>' + esc(p.clue) + '</div>';
     (p.body || []).forEach(function (t) { html += '<p>' + esc(t) + '</p>'; });
     if (p.layer) {
       var lay = LAYERS.filter(function (x) { return x.id === p.layer; })[0];
-      if (lay) html += '<div class="try">自己看：<button type="button" id="tryLayer">疊上「' +
-        esc(lay.label) + '」</button></div>';
+      if (lay) html += '<div class="try"><button type="button" id="tryLayer">' + ICON.layers +
+        '<span>疊上「' + esc(lay.label) + '」看看</span></button></div>';
     }
     if (p.sources && p.sources.length) {
-      html += '<div class="src">出處<ol>';
+      html += '<div class="src"><h3>出處</h3><ol>';
       p.sources.forEach(function (s) {
         html += '<li>' + (s.url ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' +
           esc(s.text) + '</a>' : esc(s.text)) + '</li>';
@@ -102,23 +131,27 @@
     }
     var idx = area.points.indexOf(p), prev = area.points[idx - 1], next = area.points[idx + 1];
     html += '<div class="step">' +
-      (prev ? '<button type="button" id="goPrev">← 上一站</button>' : '<span></span>') +
-      (next ? '<button type="button" id="goNext">下一站 →</button>' : '<span></span>') + '</div>';
+      (prev ? '<button type="button" id="goPrev">' + ICON.left + '上一站</button>' : '<span></span>') +
+      (next ? '<button type="button" id="goNext">下一站' + ICON.right + '</button>' : '<span></span>') + '</div>';
     html += '</div>';
     $('card').innerHTML = html;
     $('card').querySelector('.back').onclick = showList;
     if (prev) $('goPrev').onclick = function () { showPoint(prev, true); };
     if (next) $('goNext').onclick = function () { showPoint(next, true); };
-    history.replaceState(null, '', '#' + area.id + '/' + idx + (currentLayer.id ? '/' + currentLayer.id : ''));
+    syncHash();
     var t = $('tryLayer');
     if (t) t.onclick = function () {
       setLayer(LAYERS.filter(function (x) { return x.id === p.layer; })[0]);
+      if (narrow.matches) $('map').scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block: 'start' });
     };
-    if (fly) map.flyTo([p.lat, p.lng], Math.max(map.getZoom(), 17), { duration: 0.6 });
+    if (fly) {
+      var z = Math.max(map.getZoom(), 17);
+      if (calm.matches) map.setView([p.lat, p.lng], z); else map.flyTo([p.lat, p.lng], z, { duration: 0.6 });
+    }
     $('panel').scrollTop = 0;
     /* 手機是上下排列：點了圖釘就把故事卡捲進畫面；從卡片換站則捲回地圖 */
-    if (window.matchMedia('(max-width:820px)').matches && !booting) {
-      (fly ? $('map') : $('panel')).scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (narrow.matches && !booting) {
+      (fly ? $('map') : $('panel')).scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block: 'start' });
     }
   }
 
@@ -126,7 +159,9 @@
     area = a;
     markers.forEach(function (m) { map.removeLayer(m); }); markers = [];
     a.points.forEach(function (p) {
-      var m = L.marker([p.lat, p.lng], { icon: pinIcon(p), title: p.title, keyboard: true }).addTo(map);
+      var m = L.marker([p.lat, p.lng], {
+        icon: pinIcon(p), title: p.title, alt: (p.home ? '社宅：' : '第 ' + p.no + ' 站：') + p.title, keyboard: true
+      }).addTo(map);
       m.on('click', function () { showPoint(p, false); });
       markers.push(m);
     });
@@ -143,24 +178,48 @@
   var Locate = L.Control.extend({
     options: { position: 'topleft' },
     onAdd: function () {
-      var b = L.DomUtil.create('button', 'leaflet-bar locate');
-      b.type = 'button'; b.title = '我在哪裡'; b.setAttribute('aria-label', '顯示我的位置'); b.textContent = '◎';
+      var b = L.DomUtil.create('button', 'locate');
+      b.type = 'button'; b.title = '我在哪裡'; b.setAttribute('aria-label', '我在哪裡：顯示我的位置');
+      b.innerHTML = ICON.locate;
       L.DomEvent.disableClickPropagation(b);
-      b.onclick = function () { map.locate({ setView: true, maxZoom: 18, enableHighAccuracy: true }); };
+      b.onclick = function () {
+        $('mapMsg').textContent = '正在取得位置…';
+        map.locate({ setView: true, maxZoom: 18, enableHighAccuracy: true });
+      };
       return b;
     }
   });
   map.addControl(new Locate());
   map.on('locationfound', function (e) {
+    $('mapMsg').textContent = '';
     if (me) { map.removeLayer(me); map.removeLayer(meRing); }
     meRing = L.circle(e.latlng, { radius: e.accuracy, color: '#2f6f8f', weight: 1, fillOpacity: 0.12 }).addTo(map);
-    me = L.circleMarker(e.latlng, { radius: 7, color: '#fff', weight: 2, fillColor: '#2f6f8f', fillOpacity: 1 }).addTo(map);
+    me = L.circleMarker(e.latlng, { radius: 8, color: '#fff', weight: 3, fillColor: '#2f6f8f', fillOpacity: 1 }).addTo(map);
   });
-  map.on('locationerror', function () { alert('沒有取得定位。請確認瀏覽器已允許使用位置。'); });
+  map.on('locationerror', function () {
+    $('mapMsg').textContent = '沒有取得定位。請確認瀏覽器已允許這個網站使用位置，再按一次。';
+  });
 
   $('opacity').oninput = function () { if (overlay) overlay.setOpacity(this.value / 100); };
 
-  fetch('data/points.json?v=5').then(function (r) { return r.json(); }).then(function (json) {
+  /* 網址可帶 #社宅/第幾站/圖層，例如 #jinzhou/0/Taipei_3K_1937，方便分享某一則 */
+  function fromHash() {
+    var want = decodeURIComponent((location.hash || '').replace('#', '')).split('/');
+    var a0 = data.areas.filter(function (a) { return a.id === want[0]; })[0] || data.areas[0];
+    booting = true;
+    setArea(a0);
+    if (want[1] !== undefined && want[1] !== '' && a0.points[+want[1]]) {
+      var p0 = a0.points[+want[1]];
+      showPoint(p0, false); map.setView([p0.lat, p0.lng], 17);
+    }
+    if (want[2]) {
+      var l0 = LAYERS.filter(function (x) { return x.id === want[2]; })[0];
+      if (l0 && !(l0.areas && l0.areas.indexOf(a0.id) < 0)) setLayer(l0);
+    }
+    booting = false;
+  }
+
+  fetch('data/points.json?v=6').then(function (r) { return r.json(); }).then(function (json) {
     data = json;
     data.areas.forEach(function (a) {
       var b = document.createElement('button');
@@ -168,20 +227,10 @@
       b.onclick = function () { setArea(a); };
       $('areas').appendChild(b);
     });
-    /* 網址可帶 #社宅/第幾站/圖層，例如 #jinzhou/0/Taipei_3K_1937，方便分享某一則 */
-    var want = decodeURIComponent((location.hash || '').replace('#', '')).split('/');
-    var a0 = data.areas.filter(function (a) { return a.id === want[0]; })[0] || data.areas[0];
-    setArea(a0);
-    if (want[1] !== undefined && a0.points[+want[1]]) {
-      var p0 = a0.points[+want[1]];
-      showPoint(p0, false); map.setView([p0.lat, p0.lng], 17);
-    }
-    if (want[2]) {
-      var l0 = LAYERS.filter(function (x) { return x.id === want[2]; })[0];
-      if (l0) setLayer(l0);
-    }
-    booting = false;
+    fromHash();
+    window.addEventListener('hashchange', fromHash);
+    window.addEventListener('resize', function () { map.invalidateSize(); });
   }).catch(function () {
-    $('card').innerHTML = '<p>資料載入失敗，請重新整理。</p>';
+    $('card').innerHTML = '<p>資料沒有載入成功，請重新整理頁面再試一次。</p>';
   });
 })();

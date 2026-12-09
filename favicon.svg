@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<title>街角解碼</title>
+<rect x="2" y="2" width="60" height="60" rx="11" fill="#a63d2f"/>
+<g fill="none" stroke="#f6efe1" stroke-linecap="round">
+<path d="M25 9v46M9 39h46" stroke-width="5"/>
+<path d="M36 9l19 17" stroke-width="3.5"/>
+</g>
+<circle cx="25" cy="39" r="13.5" fill="#f6efe1" stroke="#3a2a1e" stroke-width="4"/>
+<path d="M25 27v24M13 39h24" fill="none" stroke="#a63d2f" stroke-width="4.5"/>
+<path d="M35.5 49.5L50 56" fill="none" stroke="#3a2a1e" stroke-width="6" stroke-linecap="round"/>
+</svg>

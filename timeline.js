@@ -1,4 +1,5 @@
-/* 街區脈絡頁：內容在 data/timeline.json，分期、事件、出處都是資料，不必改程式。 */
+/* 街區脈絡頁：內容在 data/timeline.json，分期、事件、出處都是資料，不必改程式。
+   左側（手機在上緣）的年代尺依各期的起訖年按比例畫出，捲動時標示目前讀到哪一期。 */
 (function () {
   'use strict';
   var esc = function (s) {
@@ -6,47 +7,87 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
     });
   };
+  var ARROW = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   var cite = function (refs) {
     if (!refs || !refs.length) return '';
-    return '<sup>' + refs.map(function (n) { return '<a href="#ref' + n + '">[' + n + ']</a>'; }).join('') + '</sup>';
+    return '<sup class="cite">' + refs.map(function (n) {
+      return '<a href="about.html#ref-' + n + '" aria-label="文獻 ' + n + '">[' + n + ']</a>';
+    }).join('') + '</sup>';
   };
-  fetch('data/timeline.json?v=5').then(function (r) { return r.json(); }).then(function (d) {
-    var h = '<h2>' + esc(d.title) + '</h2><p class="lede">' + esc(d.lede) + '</p>';
-    h += '<h3 id="method">研究方法與限制</h3><div class="method">';
-    d.method.forEach(function (m) { h += '<div><h4>' + esc(m.h) + '</h4><p>' + esc(m.p) + '</p></div>'; });
-    h += '</div>';
-    var toc = '<a href="#method"><small>方法</small>研究方法與限制</a>';
+
+  function drawRuler(d) {
+    var y0 = d.axis.from, y1 = d.axis.to, span = y1 - y0;
+    var h = '<div class="axis" aria-hidden="true"></div>';
+    for (var y = Math.ceil(y0 / 10) * 10; y < y1; y += 10) {
+      var major = y % 20 === 0;
+      h += '<div class="tick' + (major ? '' : ' minor') + '" aria-hidden="true" style="top:' +
+        ((y - y0) / span * 100).toFixed(2) + '%">' + (major ? '<span>' + y + '</span>' : '') + '</div>';
+    }
+    h += '<ol>';
     d.periods.forEach(function (p) {
-      toc += '<a href="#' + p.id + '"><small>' + esc(p.years) + '</small>' + esc(p.name) + '</a>';
-      h += '<section class="period" id="' + p.id + '"><div class="yrs">' + esc(p.years) + '</div><h3>' + esc(p.name) + '</h3>';
-      h += '<div class="basis"><b>分期依據　</b>' + esc(p.basis) + '</div>';
-      (p.text || []).forEach(function (t) { h += '<p>' + esc(t.p) + cite(t.ref) + '</p>'; });
-      h += '<ul class="events">';
-      p.events.forEach(function (e) {
-        h += '<li' + (e.open ? ' class="open"' : '') + '><span class="y">' + esc(e.y) + '</span><span>' +
-          esc(e.t) + cite(e.ref) + '</span></li>';
-      });
-      h += '</ul>';
-      if (p.questions && p.questions.length) {
-        h += '<div class="q"><b>還沒有答案的問題　</b>' + p.questions.map(esc).join('；') + '</div>';
+      var yrs = String(p.years).split('–');
+      h += '<li><a href="#' + p.id + '" style="--a:' + ((p.from - y0) / span).toFixed(4) + ';--b:' +
+        ((p.to - p.from) / span).toFixed(4) + '"><span class="y">' + esc(yrs[0]) +
+        (yrs[1] ? '<span class="to">–' + esc(yrs[1]) + '</span>' : '') + '</span>' +
+        '<span class="nm">' + esc(p.name) + '</span></a></li>';
+    });
+    h += '</ol>';
+    document.getElementById('ruler').innerHTML = h;
+  }
+
+  function spy() {
+    var links = document.querySelectorAll('#ruler a');
+    var secs = document.querySelectorAll('.period');
+    var ticking = false;
+    function update() {
+      ticking = false;
+      var line = window.innerHeight * 0.38, cur = 0;
+      for (var i = 0; i < secs.length; i++) {
+        if (secs[i].getBoundingClientRect().top <= line) cur = i;
       }
+      for (var j = 0; j < links.length; j++) {
+        if (j === cur) links[j].setAttribute('aria-current', 'true'); else links[j].removeAttribute('aria-current');
+      }
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+    }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
+
+  fetch('data/timeline.json?v=6').then(function (r) { return r.json(); }).then(function (d) {
+    document.getElementById('tlTitle').textContent = d.title;
+    document.getElementById('tlSub').textContent = d.subtitle;
+    document.getElementById('tlLede').textContent = d.lede;
+    var h = '';
+    d.periods.forEach(function (p) {
+      h += '<section class="period" id="' + p.id + '" aria-labelledby="' + p.id + '-h">' +
+        '<h2 id="' + p.id + '-h"><span class="yrs">' + esc(p.years) + '</span><span class="nm">' + esc(p.name) + '</span></h2>';
+      h += '<div class="basis"><b>分期依據</b>' + esc(p.basis) + '</div>';
+      (p.text || []).forEach(function (t) { h += '<p>' + esc(t.p) + cite(t.ref) + '</p>'; });
+      h += '<ol class="events" aria-label="' + esc(p.name) + '大事">';
+      p.events.forEach(function (e) {
+        h += '<li><span class="y">' + esc(e.y) + '</span><span class="t">' + esc(e.t) + cite(e.ref) + '</span></li>';
+      });
+      h += '</ol>';
       if (p.see && p.see.length) {
         h += '<div class="see">' + p.see.map(function (s) {
-          return '<a href="' + esc(s.href) + '">' + esc(s.text) + '</a>';
+          return '<a href="' + esc(s.href) + '">' + esc(s.text) + ARROW + '</a>';
         }).join('') + '</div>';
       }
       h += '</section>';
     });
-    toc += '<a href="#refs"><small>文獻</small>參考文獻</a>';
-    h += '<h3 id="refs">參考文獻</h3><ol class="refs">';
-    d.refs.forEach(function (r, i) {
-      h += '<li id="ref' + (i + 1) + '">' + esc(r.text) +
-        (r.url ? ' <a href="' + esc(r.url) + '" target="_blank" rel="noopener">連結</a>' : '') + '</li>';
-    });
-    h += '</ol>';
+    h += '<p class="endnote">文中方括號的數字是引用的文獻編號，點一下可以看到書目。研究方法與完整書目見' +
+      '<a href="about.html">研究方法與文獻</a>。</p>';
     document.getElementById('paper').innerHTML = h;
-    document.getElementById('toc').innerHTML = toc;
+    drawRuler(d);
+    if (location.hash) {
+      var t = document.getElementById(location.hash.slice(1));
+      if (t) t.scrollIntoView({ behavior: 'auto' });
+    }
+    spy();
   }).catch(function () {
-    document.getElementById('paper').innerHTML = '<p>資料載入失敗，請重新整理。</p>';
+    document.getElementById('paper').innerHTML = '<p>資料沒有載入成功，請重新整理頁面再試一次。</p>';
   });
 })();

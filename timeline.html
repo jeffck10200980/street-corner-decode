@@ -2,29 +2,60 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>街區脈絡｜街角解碼（雛形）</title>
-<meta name="description" content="錦州社宅所在街區的歷史分期：以老地圖、檔案與既有研究整理的研究筆記。">
-<link rel="stylesheet" href="style.css?v=5">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>街區脈絡｜街角解碼</title>
+<meta name="description" content="錦州社宅所在街區的六個時期：從牛埔庄的水田、宮前造酒場與堀川，到高架橋、公園與社會住宅。">
+<meta name="theme-color" content="#efe4cf">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
-<body style="display:block;height:auto;overflow:auto">
-<header class="top">
-  <div class="brand">
-    <span class="seal">解</span>
-    <div>
-      <h1>街角解碼</h1>
-      <p>街區脈絡：研究筆記 <span class="tag">雛形</span></p>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="site-head">
+  <a class="brand" href="index.html" aria-label="街角解碼 首頁">
+    <svg class="logo" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="2" y="2" width="60" height="60" rx="11" fill="#a63d2f"/><g fill="none" stroke="#f6efe1" stroke-linecap="round"><path d="M25 9v46M9 39h46" stroke-width="5"/><path d="M36 9l19 17" stroke-width="3.5"/></g><circle cx="25" cy="39" r="13.5" fill="#f6efe1" stroke="#3a2a1e" stroke-width="4"/><path d="M25 27v24M13 39h24" fill="none" stroke="#a63d2f" stroke-width="4.5"/><path d="M35.5 49.5L50 56" fill="none" stroke="#3a2a1e" stroke-width="6" stroke-linecap="round"/></svg>
+    <span class="brand-name">街角解碼</span>
+  </a>
+  <span class="page-name" aria-hidden="true">街區脈絡</span>
+  <button class="menu-btn" id="menuBtn" type="button" aria-controls="siteNav" aria-expanded="false">
+    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    <span>選單</span>
+  </button>
+  <nav class="site-nav" id="siteNav" aria-label="主要導覽">
+    <div class="nav-head">
+      <span class="brand-name">街角解碼</span>
+      <button class="nav-close" id="navClose" type="button" aria-label="關閉選單">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
     </div>
-  </div>
-  <div class="topnav"><a class="navlink" href="index.html">← 回到地圖</a></div>
+    <ul>
+      <li><a href="index.html">首頁</a></li>
+      <li><a href="map.html">地圖走讀</a></li>
+      <li><a href="timeline.html" aria-current="page">街區脈絡</a></li>
+      <li><a href="about.html">研究方法與文獻</a></li>
+    </ul>
+  </nav>
+  <div class="scrim" id="scrim"></div>
 </header>
-<div class="doc">
-  <nav class="toc" id="toc" aria-label="分期目錄"></nav>
-  <article class="paper" id="paper"><p>載入中…</p></article>
-</div>
+<main id="main">
+  <div class="page-title">
+    <h1 id="tlTitle">一塊地的六個時期</h1>
+    <p class="sub" id="tlSub">錦州社宅所在街區的歷史脈絡</p>
+    <p class="lede" id="tlLede"></p>
+  </div>
+  <div class="doc">
+    <nav class="ruler" id="ruler" aria-label="年代尺：六個時期"></nav>
+    <article class="paper" id="paper"><p>載入中…</p></article>
+  </div>
+</main>
 <footer class="foot">
-  <p>這是提案階段的研究筆記，會隨查證進度修訂。文字採 CC BY 4.0；老地圖圖資的權利屬原典藏單位。</p>
+  <p>老地圖與航照：中央研究院人社中心 GIS 專題中心〈臺北市百年歷史地圖〉。今日底圖：© OpenStreetMap 貢獻者。</p>
+  <p>文字採 CC BY 4.0 授權；老地圖圖資的權利屬原典藏單位。每一則故事的出處列在該則下方，完整書目見<a href="about.html#refs">研究方法與文獻</a>。</p>
 </footer>
-<script src="timeline.js?v=5"></script>
+<script src="site.js?v=6"></script>
+<script src="timeline.js?v=6"></script>
 </body>
 </html>
