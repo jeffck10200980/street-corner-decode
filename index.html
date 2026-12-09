@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>街角解碼｜社宅街區記憶地圖（雛形）</title>
+<meta name="description" content="把老地圖疊在今天的街道上，看看社宅腳下這塊地以前是什麼。">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="seal">解</span>
+    <div>
+      <h1>街角解碼</h1>
+      <p>社宅街區記憶地圖 <span class="tag">雛形</span></p>
+    </div>
+  </div>
+  <nav class="areas" id="areas" aria-label="切換社宅"></nav>
+</header>
+
+<main class="wrap">
+  <div id="map" aria-label="地圖"></div>
+
+  <section class="time" aria-label="老地圖圖層">
+    <div class="time-head">
+      <strong>時光圖層</strong>
+      <span id="layerName">今日街道</span>
+    </div>
+    <div class="chips" id="chips"></div>
+    <label class="opacity">老地圖透明度
+      <input type="range" id="opacity" min="0" max="100" value="85">
+    </label>
+  </section>
+
+  <aside class="panel" id="panel" aria-live="polite">
+    <div id="card"></div>
+  </aside>
+</main>
+
+<footer class="foot">
+  <p>老地圖與航照：中央研究院人社中心 GIS 專題中心〈臺北市百年歷史地圖〉。今日底圖：© OpenStreetMap 貢獻者。</p>
+  <p>這是提案階段的雛形。每一則都標明出處；還沒查清楚的列為「待解謎題」，入住後和住戶一起查。</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="app.js?v=4"></script>
+</body>
+</html>
