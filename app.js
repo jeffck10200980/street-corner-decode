@@ -2,20 +2,22 @@
    資料在 data/points.json，一個地點一筆；新增故事只要加一筆資料，不必改程式。 */
 (function () {
   'use strict';
+  var T = window.I18N.t;
+  var label = function (layer) { return T('layer.' + (layer.id || 'today')); };
 
   var SINICA = 'https://gis.sinica.edu.tw/taipei/file-exists.php?img={id}-{fmt}-{z}-{x}-{y}';
   var LAYERS = [
-    { id: null, label: '今日' },
-    { id: 'Taipei_1895b', label: '1895 地形圖', areas: ['jinzhou'] },
-    { id: 'Taipei_1928', label: '1928 職業別明細圖', areas: ['jinzhou'] },
-    { id: 'Taipei_3K_1937', label: '1937 地形原圖', areas: ['jinzhou'] },
-    { id: 'Taipei_aerialphoto_194504', label: '1945 航照' },
-    { id: 'TaipeiTamsui_1947', label: '1947 航照' },
-    { id: 'Taipei_aerialphoto_1956', label: '1956 航照' },
-    { id: 'Taipei_1.2K_1958', label: '1958 地形圖', areas: ['jinzhou'] },
-    { id: 'Taipei_aerialphoto_1963', label: '1963 航照' },
-    { id: 'Taipei_10K_1966', label: '1966 地形圖', fmt: 'jpg' },
-    { id: 'Taipei_aerialphoto_1980_AI', label: '1980 年代航照' }
+    { id: null },
+    { id: 'Taipei_1895b', areas: ['jinzhou'] },
+    { id: 'Taipei_1928', areas: ['jinzhou'] },
+    { id: 'Taipei_3K_1937', areas: ['jinzhou'] },
+    { id: 'Taipei_aerialphoto_194504' },
+    { id: 'TaipeiTamsui_1947' },
+    { id: 'Taipei_aerialphoto_1956' },
+    { id: 'Taipei_1.2K_1958', areas: ['jinzhou'] },
+    { id: 'Taipei_aerialphoto_1963' },
+    { id: 'Taipei_10K_1966', fmt: 'jpg' },
+    { id: 'Taipei_aerialphoto_1980_AI' }
   ];
   var ICON = {
     left: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>',
@@ -27,10 +29,10 @@
   var narrow = window.matchMedia('(max-width:899px)');
   var calm = window.matchMedia('(prefers-reduced-motion:reduce)');
   var map = L.map('map', { zoomControl: false, maxZoom: 19, minZoom: 13 });
-  L.control.zoom({ position: 'topleft', zoomInTitle: '放大', zoomOutTitle: '縮小' }).addTo(map);
+  L.control.zoom({ position: 'topleft', zoomInTitle: T('map.zoomIn'), zoomOutTitle: T('map.zoomOut') }).addTo(map);
   map.attributionControl.setPrefix(false);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 19, attribution: '&copy; OpenStreetMap 貢獻者'
+    maxZoom: 19, attribution: T('map.osm')
   }).addTo(map);
 
   var overlay = null, currentLayer = LAYERS[0], data = null, area = null, markers = [], booting = true;
@@ -41,7 +43,7 @@
     });
   };
   var badge = function (p) {
-    return '<span class="n' + (p.home ? ' home-pin' : '') + '" aria-hidden="true">' + (p.home ? '家' : p.no) + '</span>';
+    return '<span class="n' + (p.home ? ' home-pin' : '') + '" aria-hidden="true">' + (p.home ? T('pin.home') : p.no) + '</span>';
   };
 
   function setLayer(layer) {
@@ -51,10 +53,10 @@
       overlay = L.tileLayer(SINICA, {
         id: layer.id, fmt: layer.fmt || 'png', maxNativeZoom: 18, maxZoom: 19,
         opacity: $('opacity').value / 100,
-        attribution: '中央研究院 GIS 專題中心'
+        attribution: T('map.sinica')
       }).addTo(map);
     }
-    $('layerName').textContent = layer.id ? layer.label : '今日街道';
+    $('layerName').textContent = layer.id ? label(layer) : T('map.today');
     drawChips();
     syncHash();
   }
@@ -64,7 +66,7 @@
     LAYERS.forEach(function (layer) {
       if (layer.areas && layer.areas.indexOf(area.id) < 0) return;
       var b = document.createElement('button');
-      b.type = 'button'; b.textContent = layer.label;
+      b.type = 'button'; b.textContent = label(layer);
       b.setAttribute('aria-pressed', layer === currentLayer);
       b.onclick = function () { setLayer(layer); };
       box.appendChild(b);
@@ -77,7 +79,7 @@
   function pinIcon(p) {
     return L.divIcon({
       className: '', iconSize: [36, 36], iconAnchor: [18, 36],
-      html: '<div class="pin' + (p.home ? ' home-pin' : '') + '"><span>' + (p.home ? '家' : p.no) + '</span></div>'
+      html: '<div class="pin' + (p.home ? ' home-pin' : '') + '"><span>' + (p.home ? T('pin.home') : p.no) + '</span></div>'
     });
   }
 
@@ -92,14 +94,14 @@
 
   function showList() {
     shown = null;
-    var html = '<div class="card"><h2>' + esc(area.name) + '周邊</h2>' +
+    var html = '<div class="card"><h2>' + esc(T('map.around', { name: area.name })) + '</h2>' +
       '<p class="where">' + esc(area.title) + '</p><p>' + esc(area.intro) + '</p><ul class="list">';
     area.points.forEach(function (p, i) {
       html += '<li><button type="button" data-i="' + i + '">' + badge(p) + '<span>' + esc(p.title) + '</span></button></li>';
     });
     html += '</ul>';
     if (area.id === 'jinzhou') {
-      html += '<p class="more">想看這個街區的來龍去脈，請讀<a href="timeline.html">街區脈絡</a>。</p>';
+      html += '<p class="more">' + T('map.more') + '</p>';
     }
     html += '</div>';
     $('card').innerHTML = html;
@@ -111,18 +113,18 @@
 
   function showPoint(p, fly) {
     shown = p;
-    var html = '<div class="card"><button class="back" type="button">' + ICON.left + '回到站點清單</button>' +
-      '<h2>' + badge(p) + '<span><span class="sr-only">' + (p.home ? '社宅：' : '第 ' + p.no + ' 站：') + '</span>' +
+    var html = '<div class="card"><button class="back" type="button">' + ICON.left + esc(T('map.back')) + '</button>' +
+      '<h2>' + badge(p) + '<span><span class="sr-only">' + (p.home ? T('map.srHome') : T('map.srStop', { n: p.no })) + '</span>' +
       esc(p.title) + '</span></h2>';
-    if (p.clue) html += '<div class="clue"><b>現場線索</b>' + esc(p.clue) + '</div>';
+    if (p.clue) html += '<div class="clue"><b>' + esc(T('map.clue')) + '</b>' + esc(p.clue) + '</div>';
     (p.body || []).forEach(function (t) { html += '<p>' + esc(t) + '</p>'; });
     if (p.layer) {
       var lay = LAYERS.filter(function (x) { return x.id === p.layer; })[0];
       if (lay) html += '<div class="try"><button type="button" id="tryLayer">' + ICON.layers +
-        '<span>疊上「' + esc(lay.label) + '」看看</span></button></div>';
+        '<span>' + esc(T('map.tryLayer', { layer: label(lay) })) + '</span></button></div>';
     }
     if (p.sources && p.sources.length) {
-      html += '<div class="src"><h3>出處</h3><ol>';
+      html += '<div class="src"><h3>' + esc(T('map.sources')) + '</h3><ol>';
       p.sources.forEach(function (s) {
         html += '<li>' + (s.url ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' +
           esc(s.text) + '</a>' : esc(s.text)) + '</li>';
@@ -131,8 +133,8 @@
     }
     var idx = area.points.indexOf(p), prev = area.points[idx - 1], next = area.points[idx + 1];
     html += '<div class="step">' +
-      (prev ? '<button type="button" id="goPrev">' + ICON.left + '上一站</button>' : '<span></span>') +
-      (next ? '<button type="button" id="goNext">下一站' + ICON.right + '</button>' : '<span></span>') + '</div>';
+      (prev ? '<button type="button" id="goPrev">' + ICON.left + esc(T('map.prev')) + '</button>' : '<span></span>') +
+      (next ? '<button type="button" id="goNext">' + esc(T('map.next')) + ICON.right + '</button>' : '<span></span>') + '</div>';
     html += '</div>';
     $('card').innerHTML = html;
     $('card').querySelector('.back').onclick = showList;
@@ -160,7 +162,7 @@
     markers.forEach(function (m) { map.removeLayer(m); }); markers = [];
     a.points.forEach(function (p) {
       var m = L.marker([p.lat, p.lng], {
-        icon: pinIcon(p), title: p.title, alt: (p.home ? '社宅：' : '第 ' + p.no + ' 站：') + p.title, keyboard: true
+        icon: pinIcon(p), title: p.title, alt: (p.home ? T('map.srHome') : T('map.srStop', { n: p.no })) + p.title, keyboard: true
       }).addTo(map);
       m.on('click', function () { showPoint(p, false); });
       markers.push(m);
@@ -179,11 +181,11 @@
     options: { position: 'topleft' },
     onAdd: function () {
       var b = L.DomUtil.create('button', 'locate');
-      b.type = 'button'; b.title = '我在哪裡'; b.setAttribute('aria-label', '我在哪裡：顯示我的位置');
+      b.type = 'button'; b.title = T('map.locate'); b.setAttribute('aria-label', T('map.locateAria'));
       b.innerHTML = ICON.locate;
       L.DomEvent.disableClickPropagation(b);
       b.onclick = function () {
-        $('mapMsg').textContent = '正在取得位置…';
+        $('mapMsg').textContent = T('map.locating');
         map.locate({ setView: true, maxZoom: 18, enableHighAccuracy: true });
       };
       return b;
@@ -197,7 +199,7 @@
     me = L.circleMarker(e.latlng, { radius: 8, color: '#fff', weight: 3, fillColor: '#2f6f8f', fillOpacity: 1 }).addTo(map);
   });
   map.on('locationerror', function () {
-    $('mapMsg').textContent = '沒有取得定位。請確認瀏覽器已允許這個網站使用位置，再按一次。';
+    $('mapMsg').textContent = T('map.locateErr');
   });
 
   $('opacity').oninput = function () { if (overlay) overlay.setOpacity(this.value / 100); };
@@ -219,7 +221,7 @@
     booting = false;
   }
 
-  fetch('data/points.json?v=6').then(function (r) { return r.json(); }).then(function (json) {
+  window.I18N.fetchData('points', 7).then(function (json) {
     data = json;
     data.areas.forEach(function (a) {
       var b = document.createElement('button');
@@ -231,6 +233,6 @@
     window.addEventListener('hashchange', fromHash);
     window.addEventListener('resize', function () { map.invalidateSize(); });
   }).catch(function () {
-    $('card').innerHTML = '<p>資料沒有載入成功，請重新整理頁面再試一次。</p>';
+    $('card').innerHTML = '<p>' + esc(T('loadError')) + '</p>';
   });
 })();

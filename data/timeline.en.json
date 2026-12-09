@@ -1,0 +1,551 @@
+{
+  "title": "Six Periods of One Plot of Land",
+  "subtitle": "The historical context of the blocks around Jinzhou Social Housing",
+  "lede": "This page divides the changes to the Jinzhou Social Housing site and the surrounding blocks into six periods. The periods are not cut at changes of regime but by asking “who, through which system or public works, decided how this land was used.” The reason: some lines drawn on the map in 1932 only became reality in 1997 or 2020, and dividing history by regime would hide that continuity.",
+  "axis": {
+    "from": 1895,
+    "to": 2030
+  },
+  "method": [
+    {
+      "h": "Overlaying historical maps",
+      "p": "Maps and aerial photos from 1895 to the 1980s in the Taipei Centennial Historical Maps of the Center for GIS, RCHSS, Academia Sinica, are overlaid on today’s streets to compare how the same spot was used in different eras. Maps tell us what changed and when, but not why."
+    },
+    {
+      "h": "Archival and documentary research",
+      "p": "For the why, we return to written sources: the records of the Monopoly Bureau of the Taiwan Government-General held by Taiwan Historica, city planning documents and minutes of public briefings, theses and journal articles. When citing, we distinguish primary archives, academic research, and news or online articles, and note who wrote each source, for whom, and how long after the events."
+    },
+    {
+      "h": "Oral history",
+      "p": "Lived experience that written sources miss has to come from the people who lived it. Interviews are semi-structured, using old photos and old maps as prompts. Oral accounts show how people remember and understand events, and are not taken as fact on their own; where they differ from documents, both versions are kept and noted."
+    },
+    {
+      "h": "Walks and participant observation",
+      "p": "A neighbourhood walk is both an activity and a fieldwork method: walking with residents and asking on the spot, “Do you remember what was here before?” This is close to what ethnographers call the go-along interview (Kusenbach 2003), and it draws out spatial memories that a sit-down interview cannot."
+    },
+    {
+      "h": "Cross-checking sources",
+      "p": "We try to support each point with two independent kinds of source, such as a map plus an archival record, or a record plus a news report. Where sources give different years, this site uses the broader wording (for example “the 1930s”) and lists the evidence in the sources."
+    },
+    {
+      "h": "Research ethics",
+      "p": "Written informed consent is obtained before interviews and filming. Interviewees can choose to be named, anonymous, or kept for internal use only, and can ask for material to be withdrawn at any time; they see it before it is published. House numbers and personally identifiable information are not published. On topics such as demolition, vacancy and the adult entertainment trade, we avoid labelling the neighbourhood or its residents. Map and image materials are used according to the licensing terms of the holding institutions."
+    }
+  ],
+  "periods": [
+    {
+      "id": "p1",
+      "years": "Qing–1931",
+      "from": 1895,
+      "to": 1932,
+      "name": "The Niupu rice-paddy period",
+      "basis": "There was no city plan in this period. Land use was decided by rice paddies, ponds and irrigation channels, and village settlements, joined from 1920 by a few scattered factories.",
+      "text": [
+        {
+          "p": "In the Qing dynasty, today’s Zhongshan District was made up of villages such as Niupu, Sanbanqiao, Xiapitou and Zhucuolun. Farmers came over from Dadaocheng to till the land and later built farmhouses beside the fields, forming villages. Even after the Taiwan Shrine was completed in 1901 and the Chokushi Kaidō (Imperial Envoy Road, today’s Zhongshan N. Rd.) was opened, the area was still described as “a vast expanse of paddies and scattered marshes, dotted with only a few farmhouses.”",
+          "ref": [
+            2
+          ]
+        },
+        {
+          "p": "On 16 May 1920, Taiwan Seishu Kabushiki Kaisha (臺灣製酒株式會社, Taiwan Liquor-Making Co.), owned mainly by Taiwanese shareholders, was founded and built its works at what later became 409 Miyamae-chō (宮前町). Its flagship product was an aged red rice wine (老紅酒) sold under the brand “Yellow Chrysanthemum” (黃菊). The company itself gave water quality as one reason for choosing the site. In 1922 the Taiwan Government-General introduced a liquor monopoly, and the works were expropriated to become the Monopoly Bureau’s Miyamae Factory. From 1925 it switched to making white koji cakes (白粬, the starter used to brew rice wine), supplying about 40 to 50 percent of the whole bureau’s needs.",
+          "ref": [
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "events": [
+        {
+          "y": "1901",
+          "t": "The Taiwan Shrine is completed and the Chokushi Kaidō opened.",
+          "ref": [
+            2
+          ]
+        },
+        {
+          "y": "1920",
+          "t": "16 May: Taiwan Seishu K.K. is founded with 20 shareholders; its main product is the aged red rice wine “Yellow Chrysanthemum.”",
+          "ref": [
+            3
+          ]
+        },
+        {
+          "y": "1922",
+          "t": "The liquor monopoly takes effect; the works are expropriated by the Monopoly Bureau and named the Miyamae Factory. In the same year, town names are reorganised and the site becomes part of Miyamae-chō.",
+          "ref": [
+            2,
+            4
+          ]
+        },
+        {
+          "y": "1925",
+          "t": "Converted to a white koji factory, named the Miyamae Branch of the Taipei Liquor Factory.",
+          "ref": [
+            5
+          ]
+        }
+      ],
+      "see": [
+        {
+          "text": "Map: overlay the 1895 topographic map",
+          "href": "map.html#jinzhou/2/Taipei_1895b"
+        },
+        {
+          "text": "Map: why this lane runs at a slant",
+          "href": "map.html#jinzhou/2/Taipei_3K_1937"
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "years": "1932–1945",
+      "from": 1932,
+      "to": 1945,
+      "name": "The Greater Taipei plan and the Horikawa",
+      "basis": "This period begins with the Taipei city plan announced on 7 March 1932. The main drainage channels, parks and roads drawn in that plan were the blueprint for the next ninety years of change in these blocks.",
+      "text": [
+        {
+          "p": "The plan was designed for a population of 600,000 and covered more than nine times the area of the 1905 plan. It laid out parkways and seventeen parks, including Parks No. 14 and No. 15, today’s Linsen and Kangle Parks. Special Drainage Channel No. 1 (the Horikawa), east of the site, was dug in the 1930s, with the 47-metre-wide Horikawa-dōri on either side. It is often mistaken for the Liugong Canal, but it is in fact a man-made main drain dug to allow the city to expand.",
+          "ref": [
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "p": "In the same period, changes in brewing technology made the factory on the site disappear. A Monopoly Bureau document of December 1933 records that the liquor factories had switched to the amylo process (アミロ法), which uses a pure culture to convert starch to sugar, and that a new brewing method without white koji had also been developed, so white koji was “entirely unnecessary.” Production stopped at the end of January 1934. At 2 p.m. on 27 February, all workers were gathered in the branch factory’s canteen, where the factory head announced the closure and that everyone was dismissed. The document also contains a recommendation: the buildings were old and made of wood, and “should be rebuilt and used as staff housing.”",
+          "ref": [
+            5,
+            9
+          ]
+        },
+        {
+          "p": "After the factory closed, it served as an annex of the Monopoly Bureau’s rest lodge during the 1935 Taiwan Exposition, and then as a warehouse. From 1941 it housed a camphor-production pilot plant and a training institute for technical workers, used until 1945. The 1945 US aerial photo shows that the land east of the Horikawa was still rice paddies at the end of the war.",
+          "ref": [
+            1,
+            10
+          ]
+        }
+      ],
+      "events": [
+        {
+          "y": "1932",
+          "t": "7 March: the Taipei city plan is announced; Parks No. 14 and No. 15 are designated as park land.",
+          "ref": [
+            6,
+            8
+          ]
+        },
+        {
+          "y": "1930s",
+          "t": "Special Drainage Channel No. 1 (the Horikawa) is dug, with the 47-metre-wide Horikawa-dōri on both sides; sources disagree on the year it was finished.",
+          "ref": [
+            7
+          ]
+        },
+        {
+          "y": "1934",
+          "t": "Production stops at the end of January; at 2 p.m. on 27 February the closure and the dismissal of all workers are announced in the canteen.",
+          "ref": [
+            5,
+            9
+          ]
+        },
+        {
+          "y": "1935",
+          "t": "During the Taiwan Exposition, 409 Miyamae-chō serves as a rest-lodge annex; its lights are switched on on 9 October.",
+          "ref": [
+            10
+          ]
+        },
+        {
+          "y": "1941–1945",
+          "t": "A camphor-production intermediate pilot plant (demolished 1944) and the Monopoly Bureau’s training institute for technical workers (closed April 1945) are set up.",
+          "ref": [
+            10
+          ]
+        }
+      ],
+      "see": [
+        {
+          "text": "Map: the “Miyamae Brewery” in 1937",
+          "href": "map.html#jinzhou/0/Taipei_3K_1937"
+        },
+        {
+          "text": "Map: the Horikawa and rice paddies in 1945",
+          "href": "map.html#jinzhou/1/Taipei_aerialphoto_194504"
+        }
+      ]
+    },
+    {
+      "id": "p3",
+      "years": "1945–1974",
+      "from": 1945,
+      "to": 1975,
+      "name": "Takeover, renaming and the US military consumer district",
+      "basis": "This period begins with the post-war takeover and the new street names announced in January 1947. Japanese-owned property was taken over by the Monopoly Bureau, streets were renamed after places in China, and from the 1950s the US military presence in Taiwan drove consumer business along Zhongshan N. Rd.",
+      "text": [
+        {
+          "p": "The buildings of the Miyamae branch factory were taken over by the Taiwan Provincial Tobacco and Wine Monopoly Bureau; in 1948 the provincial government also approved leasing part of them to a private company. The bureau later built four-storey staff family housing here.",
+          "ref": [
+            11,
+            12
+          ]
+        },
+        {
+          "p": "Northeastern Chinese place names such as Jinzhou, Jilin, Changchun and Songjiang follow the rule set by the 1947 street renaming. Hung Chih-wen’s research shows that Zheng Dingbang, who led the renaming, brought Shanghai’s practice of naming streets after places in China to Taipei and arranged them by direction, so names from the Northeast ended up in the northeast of the city.",
+          "ref": [
+            13
+          ]
+        },
+        {
+          "p": "From the late 1950s into the 1960s, the paddies east of the Horikawa gradually became city blocks. No public land readjustment was carried out here; the area was built up plot by plot as roads were opened. To the northwest, Qingguang Market turned from a food market into a hub for imported goods; to the south, informal housing on the land reserved for Parks No. 14 and No. 15 had reached around a thousand households by 1956.",
+          "ref": [
+            1,
+            8,
+            14,
+            15
+          ]
+        }
+      ],
+      "events": [
+        {
+          "y": "1947",
+          "t": "January: new street names are announced; streets are named after places in China according to direction, with Northeastern names in the northeast of the city.",
+          "ref": [
+            13
+          ]
+        },
+        {
+          "y": "1948",
+          "t": "22 May: the provincial government approves the Monopoly Bureau leasing part of the “Miyamae branch factory” buildings.",
+          "ref": [
+            11
+          ]
+        },
+        {
+          "y": "Post-war",
+          "t": "The Monopoly Bureau builds four-storey staff family housing on the site.",
+          "ref": [
+            12
+          ]
+        },
+        {
+          "y": "1950s",
+          "t": "US forces are stationed in Taiwan; Qingguang Market becomes a hub for imported goods.",
+          "ref": [
+            15
+          ]
+        },
+        {
+          "y": "1958",
+          "t": "On the topographic map, a street grid around Jilin Rd. has been drawn east of Xinsheng N. Rd.",
+          "ref": [
+            1
+          ]
+        }
+      ],
+      "see": [
+        {
+          "text": "Map: still rice paddies in 1945",
+          "href": "map.html#jinzhou/3/Taipei_aerialphoto_194504"
+        },
+        {
+          "text": "Map: street names borrowed from Shanghai",
+          "href": "map.html#jinzhou/5"
+        }
+      ]
+    },
+    {
+      "id": "p4",
+      "years": "1975–1996",
+      "from": 1975,
+      "to": 1997,
+      "name": "The elevated road and commercial change nearby",
+      "basis": "This period begins with the construction of the Xinsheng Elevated Road. An expressway was added above the drainage channel, and from then on the site faced a viaduct.",
+      "text": [
+        {
+          "p": "Work on the Xinsheng Elevated Road began in the 1970s; it was completed in 1982 and opened to traffic in 1983, with a length of 3.91 km. Beneath it, the channel is still open north of Minzu E. Rd. and covered to the south. The underpass at the Jinzhou St. junction has a 3-metre height limit, and vehicles getting stuck there still make the news.",
+          "ref": [
+            16,
+            17
+          ]
+        },
+        {
+          "p": "After US forces left in 1979, the clientele along Zhongshan N. Rd. changed. According to a city government publication, Qingguang Market remained a centre for imported goods after the Americans left; the real turning points were the opening of imports and the fire of 1997.",
+          "ref": [
+            15
+          ]
+        }
+      ],
+      "events": [
+        {
+          "y": "1979",
+          "t": "US forces withdraw.",
+          "ref": [
+            15
+          ]
+        },
+        {
+          "y": "1982",
+          "t": "The Xinsheng Elevated Road is completed.",
+          "ref": [
+            16
+          ]
+        },
+        {
+          "y": "1983",
+          "t": "The Xinsheng Elevated Road opens to traffic; length 3.91 km.",
+          "ref": [
+            16
+          ]
+        }
+      ],
+      "see": [
+        {
+          "text": "Map: 1980s aerial photo",
+          "href": "map.html#jinzhou/1/Taipei_aerialphoto_1980_AI"
+        }
+      ]
+    },
+    {
+      "id": "p5",
+      "years": "1997–2010",
+      "from": 1997,
+      "to": 2011,
+      "name": "Park clearances and vacant state land",
+      "basis": "This period begins with the clearance of the land reserved for Parks No. 14 and No. 15 on 4 March 1997. Over the same years, the restructuring of the Monopoly Bureau left the site as vacant state-owned land.",
+      "text": [
+        {
+          "p": "The park land designated in 1932 waited sixty-five years to become a park. After the war, the Sanbanqiao Japanese Cemetery became Kangle Village, where military families and migrants built homes; before the clearance it had more than a thousand households. Tsai Chin-tang records that the torii in front of Akashi Motojirō’s grave had served as supports for informal houses and as a laundry pole. The clearance was accompanied by a large anti-demolition movement, which is the subject of Huang Sun-quan’s master’s thesis Green Bulldozer (《綠色推土機》).",
+          "ref": [
+            8,
+            18,
+            19
+          ]
+        },
+        {
+          "p": "As for the site itself, the Monopoly Bureau was restructured in 2002, the families moved out, and the land was handed over to the National Property Bureau the following year. In 2009 newspapers reported a site inspection by a city councillor and residents of Jusheng Village: inside the empty staff housing, rubbish and standing water were breeding mosquitoes, and neighbours called it an “urban jungle.” The buildings were later demolished and the site was for a time used as a car park.",
+          "ref": [
+            12,
+            20
+          ]
+        }
+      ],
+      "events": [
+        {
+          "y": "1997",
+          "t": "2 February: fire at Qingguang Market; 4 March: Kangle Village is demolished.",
+          "ref": [
+            15,
+            18
+          ]
+        },
+        {
+          "y": "2002–2003",
+          "t": "The Monopoly Bureau is restructured; the families move out and the land is handed over to the National Property Bureau.",
+          "ref": [
+            20
+          ]
+        },
+        {
+          "y": "2003",
+          "t": "Linsen Park is completed; the torii are later moved back.",
+          "ref": [
+            18
+          ]
+        },
+        {
+          "y": "2009",
+          "t": "26 June: a city councillor and local residents inspect the empty staff housing.",
+          "ref": [
+            20
+          ]
+        },
+        {
+          "y": "c. 2010",
+          "t": "The staff housing is demolished and the site becomes a car park.",
+          "ref": [
+            12
+          ]
+        }
+      ],
+      "see": [
+        {
+          "text": "Map: the torii in the park",
+          "href": "map.html#jinzhou/4/Taipei_aerialphoto_1956"
+        }
+      ]
+    },
+    {
+      "id": "p6",
+      "years": "2011–present",
+      "from": 2011,
+      "to": 2030,
+      "name": "The social housing period",
+      "basis": "This period begins with the promulgation of the Housing Act on 30 December 2011. Vacant state land is turned into social housing that is only rented, never sold.",
+      "text": [
+        {
+          "p": "In 2017 the Department of Urban Development issued urban design guidelines for the Jinzhou St. site and held public briefings. According to the minutes, residents were concerned about a community activity centre, sewers, parking, widening the lanes, and soil liquefaction; the village chief noted that the site is close to the Xinsheng drainage channel. Construction began on 17 February 2020, and the topping-out ceremony was held on 23 August 2022.",
+          "ref": [
+            21,
+            22
+          ]
+        },
+        {
+          "p": "The building has 20 storeys above ground and 387 homes, in Jusheng Village. Of these, 45 are not offered for general rental: 26 for households relocated from the Xinxing Market clearance, 11 as transitional housing for urban renewal, and 8 for an intergenerational home-swap scheme. The estate includes a non-profit kindergarten, childcare and day-care facilities. New tenants, relocated households and long-time neighbours will share the same block.",
+          "ref": [
+            23
+          ]
+        },
+        {
+          "p": "Shen Po-yu (2024) surveyed two social housing estates in Taipei using a community integration scale, and found that residents of the surrounding neighbourhoods scored significantly higher on both social integration and community integration than social housing tenants, with disadvantaged tenants scoring lowest on community integration.",
+          "ref": [
+            24
+          ]
+        }
+      ],
+      "events": [
+        {
+          "y": "2011",
+          "t": "30 December: the Housing Act is promulgated.",
+          "ref": [
+            25
+          ]
+        },
+        {
+          "y": "2017",
+          "t": "February: urban design guidelines; 30 March: first public briefing.",
+          "ref": [
+            21
+          ]
+        },
+        {
+          "y": "2020",
+          "t": "17 February: construction begins.",
+          "ref": [
+            22
+          ]
+        },
+        {
+          "y": "2022",
+          "t": "23 August: topping-out ceremony.",
+          "ref": [
+            22
+          ]
+        },
+        {
+          "y": "2026",
+          "t": "From 30 October, rental applications open; 342 homes offered.",
+          "ref": [
+            23
+          ]
+        }
+      ],
+      "see": [
+        {
+          "text": "Back to the map walk",
+          "href": "map.html#jinzhou"
+        }
+      ]
+    }
+  ],
+  "refs": [
+    {
+      "text": "Center for GIS, Research Center for Humanities and Social Sciences, Academia Sinica. 〈臺北市百年歷史地圖〉 [Taipei Centennial Historical Maps]. Includes 〈臺北市地形測量原圖〉 [Topographic Survey Map of Taipei City] (c. 1937), US military aerial photographs (1945), 〈臺北市一千二百分之一地形圖〉 [Topographic Map of Taipei City, 1:1,200] (1958), and others.",
+      "url": "https://gissrv4.sinica.edu.tw/gis/taipei.aspx"
+    },
+    {
+      "text": "Zhongshan District Household Registration Office, Taipei City. 〈中山區歷史沿革〉 [History of Zhongshan District].",
+      "url": "https://zshr.gov.taipei/cp.aspx?n=0AB067AF4E1BEBD0"
+    },
+    {
+      "text": "「臺灣製酒株式會社」 [Taiwan Seishu K.K.], in 〈大正十一年臺灣總督府專賣局公文類纂 會社公司調〉 [Monopoly Bureau official documents, 1922: survey of companies], 《臺灣總督府專賣局》 [Records of the Monopoly Bureau of the Taiwan Government-General], Taiwan Historica, call no. 00102441006.",
+      "url": "https://onlinearchives.th.gov.tw/"
+    },
+    {
+      "text": "「使用豫定工場ヲ徵收決議（建物）臺灣製酒株式會社」 [Resolution to expropriate a factory designated for use (buildings): Taiwan Seishu K.K.], in 〈大正十一年臺灣總督府專賣局公文類纂 酒工場徵收關係（土地建物）第三冊〉 [Monopoly Bureau official documents, 1922: expropriation of liquor factories (land and buildings), vol. 3], Taiwan Historica, call no. 00102500002."
+    },
+    {
+      "text": "「台北酒工場附屬宮前分工場廢止一件」 [On the abolition of the Miyamae branch of the Taipei Liquor Factory] (1933-12-18), in 〈昭和九年臺灣總督府專賣局公文類纂 酒永久保存第一冊〉 [Monopoly Bureau official documents, 1934: liquor, permanent retention, vol. 1], Taiwan Historica, call no. 00101055012."
+    },
+    {
+      "text": "〈日治時代・臺北之土地重劃〉 [Land Readjustment in Taipei under Japanese Rule] (lecture slides, 2018). Taipei City Government website.",
+      "url": "https://www-ws.gov.taipei/001/Upload/305/relfile/11455/4360/256f06b2-8bd0-4ed3-bf89-2b37a60be2a2.pdf"
+    },
+    {
+      "text": "曾韋禎 (2015-12-21). 〈新生南北路 師大教授：底是大排、非瑠公圳〉 [Xinsheng S. and N. Roads: NTNU professor says a drainage channel lies beneath, not the Liugong Canal]. 《自由時報》 [Liberty Times]. See also 洪致文 (2014) 〈新生高的底下，就是特一號的大排啊〉 [Under the Xinsheng Elevated Road is Special Drainage Channel No. 1], 飛行場の測候所 (blog).",
+      "url": "https://news.ltn.com.tw/news/politics/breakingnews/1546426"
+    },
+    {
+      "text": "林芬郁 (2020). 《公園地景百年流轉：都市計畫下的臺北，邁向現代文明的常民生活史》 [A Century of Change in Park Landscapes: Taipei under Urban Planning and Everyday Life on the Road to Modernity]. Owl Publishing. (This site relies on a book excerpt published by China Times News, 2020-04-24.)",
+      "url": "https://www.chinatimes.com/hottopic/20200424001047-260804"
+    },
+    {
+      "text": "「宮前分工場廃止ニ伴フ職工処置ニ関スル件報告」 [Report on the handling of workers following the abolition of the Miyamae branch factory] (1934-02-28), 《臺灣總督府專賣局》 [Records of the Monopoly Bureau of the Taiwan Government-General], Taiwan Historica, call no. 00100938002."
+    },
+    {
+      "text": "「博覽會養氣俱樂部別館及休養所ヘ電燈設備」 [Electric lighting for the Yōki Club annex and rest lodge during the Exposition] (1935-09-28), call no. 00103500004; construction files on the camphor-production intermediate pilot plant and the technical workers’ training institute, call nos. 00101534005, 00101721009, 00104724001, etc. (the last three per the archive catalogue). Taiwan Historica."
+    },
+    {
+      "text": "「菸酒公賣局出租宮前分工場房屋案」 [Lease by the Tobacco and Wine Monopoly Bureau of buildings of the Miyamae branch factory] (1948-05-22), in 〈菸酒公賣局土地出租〉 [Land leases of the Tobacco and Wine Monopoly Bureau], 《臺灣省級機關》 [Taiwan provincial-level agencies], call no. 0042664004058001."
+    },
+    {
+      "text": "林小昇 (2011). 〈台北酒工場宮前分工場〉 [The Miyamae Branch of the Taipei Liquor Factory]. (Local history blog citing Monopoly Bureau records and 《臺灣酒專賣史》 [History of the Liquor Monopoly in Taiwan]; source for the post-war staff housing and its demolition.)",
+      "url": "https://linchunsheng.blogspot.com/2011/05/blog-post_31.html"
+    },
+    {
+      "text": "洪致文 (2016). 《像我們這樣的文化恐怖份子：文化資產與城市記憶守護筆記》 [Cultural Terrorists Like Us: Notes on Guarding Cultural Heritage and Urban Memory]. Avanguard Publishing."
+    },
+    {
+      "text": "Land Development Agency, Department of Land Administration, Taipei City Government. Overview of past urban land readjustment areas.",
+      "url": "https://lda.land.gov.taipei/ct.asp?xItem=4929235&ctNode=57007&mp=111011"
+    },
+    {
+      "text": "許麗芩 (2017-11). 〈美軍帶來休閒娛樂與商機 晴光商圈 昔日的舶來品購物天堂〉 [US forces brought leisure and business: the Qingguang shopping district, once a paradise for imported goods]. 《台北畫刊》 [Taipei Pictorial] no. 598.",
+      "url": "https://www.travel.taipei/zh-tw/pictorial/article/13053"
+    },
+    {
+      "text": "張自立 (2007). 《新生高架橋存廢與瑠公圳復原交通可行性分析》 [Traffic Feasibility of Removing the Xinsheng Elevated Road and Restoring the Liugong Canal]. Taipei City Government staff self-initiated research report, FY2006 (ROC year 95). See also 劉子立 (2014-11) 《臺北畫刊》 [Taipei Pictorial] no. 562.",
+      "url": "https://www.travel.taipei/zh-tw/pictorial/article/16711"
+    },
+    {
+      "text": "ETtoday (2015-03-27). 〈1 年 12 起車禍！遊覽車強過錦州橋涵洞〉 [12 crashes a year! Tour bus forces its way through the Jinzhou Bridge underpass].",
+      "url": "https://www.ettoday.net/news/20150327/484833.htm"
+    },
+    {
+      "text": "蔡錦堂. 〈從三板橋日人墓園到林森康樂公園〉 [From the Sanbanqiao Japanese Cemetery to Linsen and Kangle Parks]. National Taiwan Library.",
+      "url": "https://www.ntl.edu.tw/public/Attachment/81161601894.pdf"
+    },
+    {
+      "text": "黃孫權 (1997). 《綠色推土機：九零年代台北的違建、公園、自然房地產與制度化地景》 [Green Bulldozer: Informal Housing, Parks, Natural Real Estate and Institutionalised Landscape in 1990s Taipei]. Master’s thesis, Graduate Institute of Building and Planning, National Taiwan University. (This site cites only its subject.)"
+    },
+    {
+      "text": "《聯合報》 [United Daily News], 《自由時報》 [Liberty Times], 《中國時報》 [China Times], reports of 2009-06-27 (former Monopoly Bureau staff housing left empty; site inspection by a city councillor and local residents)."
+    },
+    {
+      "text": "Department of Urban Development, Taipei City Government (2017). 〈中山區錦州街公共住宅案都市設計準則〉 [Urban Design Guidelines for the Jinzhou St. Public Housing Project, Zhongshan District]; minutes of the public briefing of 2017-03-30."
+    },
+    {
+      "text": "New Construction Office, Public Works Department, Taipei City Government (2022-08). 〈錦州街社會住宅新建工程 8 月 23 日上梁典禮〉 [Jinzhou St. Social Housing construction: topping-out ceremony on 23 August]; Department of Urban Development press release on the start of construction, 2020-02-17.",
+      "url": "https://nco.gov.taipei/News_Content.aspx?n=BB8CF6F431E10630&sms=72544237BBE4C5F6&s=335B8B75DA206773"
+    },
+    {
+      "text": "Taipei Housing and Urban Regeneration Center (2026-10). 《興隆 I 區、福國及錦州三處社宅聯合招租手冊》 [Joint Rental Handbook for the Xinglong Zone I, Fuguo and Jinzhou Social Housing Estates].",
+      "url": "https://rent.thurc.org.taipei/Rental/Site/jinzhou"
+    },
+    {
+      "text": "沈柏瑜 (2024). 《基於社會融合觀點探討臺北市社會住宅混合居住政策─以大同區斯文首善與信義區廣慈社會住宅為例》 [Taipei’s Social Mix Policy in Social Housing from a Social Integration Perspective: The Siwen Shoushan (Datong District) and Guangci (Xinyi District) Estates]. Master’s thesis, Department of Urban Planning, National Cheng Kung University.",
+      "url": "https://thesis.lib.ncku.edu.tw/thesis/detail/5ba612893ebfbc7378df0164ccf8f773"
+    },
+    {
+      "text": "Laws & Regulations Database of the Republic of China (Taiwan). 〈住宅法〉 [Housing Act], legislative history.",
+      "url": "https://law.moj.gov.tw/LawClass/LawHistory.aspx?pcode=D0070195"
+    },
+    {
+      "text": "Kusenbach, M. (2003). Street phenomenology: The go-along as ethnographic research tool. Ethnography, 4(3), 455–485."
+    }
+  ]
+}

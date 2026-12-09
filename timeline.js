@@ -2,6 +2,7 @@
    左側（手機在上緣）的年代尺依各期的起訖年按比例畫出，捲動時標示目前讀到哪一期。 */
 (function () {
   'use strict';
+  var T = window.I18N.t;
   var esc = function (s) {
     return String(s).replace(/[&<>"]/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
@@ -11,7 +12,7 @@
   var cite = function (refs) {
     if (!refs || !refs.length) return '';
     return '<sup class="cite">' + refs.map(function (n) {
-      return '<a href="about.html#ref-' + n + '" aria-label="文獻 ' + n + '">[' + n + ']</a>';
+      return '<a href="about.html#ref-' + n + '" aria-label="' + esc(T('tl.citeAria', { n: n })) + '">[' + n + ']</a>';
     }).join('') + '</sup>';
   };
 
@@ -56,7 +57,7 @@
     update();
   }
 
-  fetch('data/timeline.json?v=6').then(function (r) { return r.json(); }).then(function (d) {
+  window.I18N.fetchData('timeline', 7).then(function (d) {
     document.getElementById('tlTitle').textContent = d.title;
     document.getElementById('tlSub').textContent = d.subtitle;
     document.getElementById('tlLede').textContent = d.lede;
@@ -64,9 +65,9 @@
     d.periods.forEach(function (p) {
       h += '<section class="period" id="' + p.id + '" aria-labelledby="' + p.id + '-h">' +
         '<h2 id="' + p.id + '-h"><span class="yrs">' + esc(p.years) + '</span><span class="nm">' + esc(p.name) + '</span></h2>';
-      h += '<div class="basis"><b>分期依據</b>' + esc(p.basis) + '</div>';
+      h += '<div class="basis"><b>' + esc(T('tl.basis')) + '</b>' + esc(p.basis) + '</div>';
       (p.text || []).forEach(function (t) { h += '<p>' + esc(t.p) + cite(t.ref) + '</p>'; });
-      h += '<ol class="events" aria-label="' + esc(p.name) + '大事">';
+      h += '<ol class="events" aria-label="' + esc(T('tl.eventsAria', { name: p.name })) + '">';
       p.events.forEach(function (e) {
         h += '<li><span class="y">' + esc(e.y) + '</span><span class="t">' + esc(e.t) + cite(e.ref) + '</span></li>';
       });
@@ -78,8 +79,7 @@
       }
       h += '</section>';
     });
-    h += '<p class="endnote">文中方括號的數字是引用的文獻編號，點一下可以看到書目。研究方法與完整書目見' +
-      '<a href="about.html">研究方法與文獻</a>。</p>';
+    h += '<p class="endnote">' + T('tl.endnote') + '</p>';
     document.getElementById('paper').innerHTML = h;
     drawRuler(d);
     if (location.hash) {
@@ -88,6 +88,6 @@
     }
     spy();
   }).catch(function () {
-    document.getElementById('paper').innerHTML = '<p>資料沒有載入成功，請重新整理頁面再試一次。</p>';
+    document.getElementById('paper').innerHTML = '<p>' + esc(T('loadError')) + '</p>';
   });
 })();

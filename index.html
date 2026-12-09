@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-page="home">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -11,49 +11,52 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=11">
+<script src="i18n/strings.js?v=2"></script>
+<script src="i18n.js?v=2"></script>
 <script>
 /* 舊版分享連結（index.html#jinzhou/0/圖層）轉到地圖頁 */
 if (/^#(jinzhou|fuguo)(\/|$)/.test(location.hash)) location.replace('map.html' + location.hash);
 </script>
 </head>
 <body>
-<a class="skip" href="#main">跳到主要內容</a>
+<a class="skip" href="#main" data-i18n="skip">跳到主要內容</a>
 <header class="site-head">
-  <a class="brand" href="index.html" aria-label="街角解碼：社宅街區記憶共筆計畫 首頁">
+  <a class="brand" href="index.html" aria-label="街角解碼：社宅街區記憶共筆計畫 首頁" data-i18n-attr="aria-label:brand.aria">
     <svg class="logo" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="2" y="2" width="60" height="60" rx="11" fill="#a63d2f"/><g fill="none" stroke="#f6efe1" stroke-linecap="round"><path d="M25 9v46M9 39h46" stroke-width="5"/><path d="M36 9l19 17" stroke-width="3.5"/></g><circle cx="25" cy="39" r="13.5" fill="#f6efe1" stroke="#3a2a1e" stroke-width="4"/><path d="M25 27v24M13 39h24" fill="none" stroke="#a63d2f" stroke-width="4.5"/><path d="M35.5 49.5L50 56" fill="none" stroke="#3a2a1e" stroke-width="6" stroke-linecap="round"/></svg>
-    <span class="brand-name">街角解碼<span class="brand-sub"><span class="brand-colon">：</span>社宅街區記憶共筆計畫</span></span>
+    <span class="brand-name"><span data-i18n="brand.name">街角解碼</span><span class="brand-sub"><span class="brand-colon" data-i18n="brand.colon">：</span><span data-i18n="brand.sub">社宅街區記憶共筆計畫</span></span></span>
   </a>
-  <span class="page-name" aria-hidden="true">首頁</span>
+  <span class="page-name" aria-hidden="true" data-i18n="nav.home">首頁</span>
   <button class="menu-btn" id="menuBtn" type="button" aria-controls="siteNav" aria-expanded="false">
     <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-    <span>選單</span>
+    <span data-i18n="menu">選單</span>
   </button>
-  <nav class="site-nav" id="siteNav" aria-label="主要導覽">
+  <nav class="site-nav" id="siteNav" aria-label="主要導覽" data-i18n-attr="aria-label:nav.aria">
     <div class="nav-head">
-      <span class="brand-name">街角解碼<span class="brand-sub"><span class="brand-colon">：</span>社宅街區記憶共筆計畫</span></span>
-      <button class="nav-close" id="navClose" type="button" aria-label="關閉選單">
+      <span class="brand-name"><span data-i18n="brand.name">街角解碼</span><span class="brand-sub"><span class="brand-colon" data-i18n="brand.colon">：</span><span data-i18n="brand.sub">社宅街區記憶共筆計畫</span></span></span>
+      <button class="nav-close" id="navClose" type="button" aria-label="關閉選單" data-i18n-attr="aria-label:nav.close">
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
     </div>
     <ul>
-      <li><a href="index.html" aria-current="page">首頁</a></li>
-      <li><a href="map.html">地圖走讀</a></li>
-      <li><a href="timeline.html">街區脈絡</a></li>
-      <li><a href="about.html">研究方法與文獻</a></li>
+      <li><a data-i18n="nav.home" href="index.html" aria-current="page">首頁</a></li>
+      <li><a data-i18n="nav.map" href="map.html">地圖走讀</a></li>
+      <li><a data-i18n="nav.timeline" href="timeline.html">街區脈絡</a></li>
+      <li><a data-i18n="nav.about" href="about.html">研究方法與文獻</a></li>
     </ul>
+    <div class="lang" id="langMenu"></div>
   </nav>
   <div class="scrim" id="scrim"></div>
 </header>
 <main id="main" class="home">
   <section class="hero" aria-labelledby="heroTitle">
     <div>
-      <h1 id="heroTitle">街角解碼<span class="h1-sub">社宅街區記憶共筆計畫</span></h1>
-      <p class="lede">把老地圖疊在今天的街道上，看看社宅腳下這塊地以前是什麼。</p>
-      <p class="sub">這是臺北市錦州社會住宅、福國社會住宅周邊的街區導覽。帶著手機沿街走，每到一個街角，讀一則這裡發生過的事。</p>
+      <h1 id="heroTitle"><span data-i18n="brand.name">街角解碼</span><span class="h1-sub" data-i18n="brand.sub">社宅街區記憶共筆計畫</span></h1>
+      <p class="lede" data-i18n="home.lede">把老地圖疊在今天的街道上，看看社宅腳下這塊地以前是什麼。</p>
+      <p class="sub" data-i18n="home.sub">這是臺北市錦州社會住宅、福國社會住宅周邊的街區導覽。帶著手機沿街走，每到一個街角，讀一則這裡發生過的事。</p>
       <div class="actions">
-        <a class="btn primary" href="map.html">打開地圖走讀 <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn" href="timeline.html">讀街區脈絡</a>
+        <a class="btn primary" href="map.html"><span data-i18n="home.ctaMap">打開地圖走讀</span> <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn" href="timeline.html" data-i18n="home.ctaTimeline">讀街區脈絡</a>
       </div>
     </div>
     <figure class="compare">
@@ -62,45 +65,45 @@ if (/^#(jinzhou|fuguo)(\/|$)/.test(location.hash)) location.replace('map.html' +
         <div class="cmap old" id="cmapOld" aria-hidden="true"></div>
         <div class="seam" aria-hidden="true"></div>
         <span class="yr l" aria-hidden="true">1937</span>
-        <span class="yr r" aria-hidden="true">今日</span>
+        <span class="yr r" aria-hidden="true" data-i18n="cmp.today">今日</span>
       </div>
-      <label class="compare-ctl"><span>拉動比較</span>
-        <input type="range" id="split" min="0" max="100" value="55" aria-label="老地圖與今日街道的分界位置">
+      <label class="compare-ctl"><span data-i18n="cmp.drag">拉動比較</span>
+        <input type="range" id="split" min="0" max="100" value="55" aria-label="老地圖與今日街道的分界位置" data-i18n-attr="aria-label:cmp.aria">
       </label>
-      <figcaption>新生北路二段與錦州街口。1937 年前後的地形原圖上標著「宮前造酒場」，同一個位置今天是錦州社宅。</figcaption>
+      <figcaption data-i18n="cmp.caption">新生北路二段與錦州街口。1937 年前後的地形原圖上標著「宮前造酒場」，同一個位置今天是錦州社宅。</figcaption>
     </figure>
   </section>
 
-  <h2 id="start">從這裡開始</h2>
+  <h2 id="start" data-i18n="home.start">從這裡開始</h2>
   <ul class="entries">
-    <li><a href="map.html"><span class="t">地圖走讀</span><span class="d">十個站點，一站一則故事。可以換上 1895 年到 1980 年代的十張老地圖與航照，也可以按「我在哪裡」對照自己站的位置。</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-    <li><a href="timeline.html"><span class="t">街區脈絡</span><span class="d">錦州社宅所在的街區，從牛埔庄的水田、日治時期的酒廠與大排水溝，到今天的社會住宅，分成六個時期來讀。</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-    <li><a href="about.html"><span class="t">研究方法與文獻</span><span class="d">這些故事根據哪些地圖、檔案與研究寫成，引用的書目都列在這裡。</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+    <li><a href="map.html"><span class="t" data-i18n="nav.map">地圖走讀</span><span class="d" data-i18n="home.entryMap">十個站點，一站一則故事。可以換上 1895 年到 1980 年代的十張老地圖與航照，也可以按「我在哪裡」對照自己站的位置。</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+    <li><a href="timeline.html"><span class="t" data-i18n="nav.timeline">街區脈絡</span><span class="d" data-i18n="home.entryTimeline">錦州社宅所在的街區，從牛埔庄的水田、日治時期的酒廠與大排水溝，到今天的社會住宅，分成六個時期來讀。</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+    <li><a href="about.html"><span class="t" data-i18n="nav.about">研究方法與文獻</span><span class="d" data-i18n="home.entryAbout">這些故事根據哪些地圖、檔案與研究寫成，引用的書目都列在這裡。</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
   </ul>
 
-  <h2 id="areas">兩個街區，十個站點</h2>
+  <h2 id="areas" data-i18n="home.areas">兩個街區，十個站點</h2>
   <div class="blocks" id="blocks">
     <section>
-      <h3>錦州社宅</h3>
-      <p class="where">中山區・新生北路二段</p>
-      <p>社宅腳下一百年前是一座酒廠，旁邊的新生北路底下是日治時期開的大排水溝，往南走到林森公園，還看得到墓地留下的鳥居。</p>
-      <ol data-area="jinzhou"><li><a href="map.html#jinzhou">看這個街區的站點</a></li></ol>
+      <h3 data-i18n="area.jinzhou">錦州社宅</h3>
+      <p class="where" data-i18n="area.jinzhou.where">中山區・新生北路二段</p>
+      <p data-i18n="area.jinzhou.p">社宅腳下一百年前是一座酒廠，旁邊的新生北路底下是日治時期開的大排水溝，往南走到林森公園，還看得到墓地留下的鳥居。</p>
+      <ol data-area="jinzhou"><li><a href="map.html#jinzhou" data-i18n="area.see">看這個街區的站點</a></li></ol>
     </section>
     <section>
-      <h3>福國社宅</h3>
-      <p class="where">北投區・福國路承信路口</p>
-      <p>這一帶舊名「軟橋」，東邊是磺溪，西邊隔著雙溪舊河道就是洲美，往南是基隆河改道前流過的地方。</p>
-      <ol data-area="fuguo"><li><a href="map.html#fuguo">看這個街區的站點</a></li></ol>
+      <h3 data-i18n="area.fuguo">福國社宅</h3>
+      <p class="where" data-i18n="area.fuguo.where">北投區・福國路承信路口</p>
+      <p data-i18n="area.fuguo.p">這一帶舊名「軟橋」，東邊是磺溪，西邊隔著雙溪舊河道就是洲美，往南是基隆河改道前流過的地方。</p>
+      <ol data-area="fuguo"><li><a href="map.html#fuguo" data-i18n="area.see">看這個街區的站點</a></li></ol>
     </section>
   </div>
 </main>
 <footer class="foot">
-  <p>老地圖與航照：中央研究院人社中心 GIS 專題中心〈臺北市百年歷史地圖〉。今日底圖：© OpenStreetMap 貢獻者。</p>
-  <p>文字採 CC BY 4.0 授權；老地圖圖資的權利屬原典藏單位。每一則故事的出處列在該則下方，完整書目見<a href="about.html#refs">研究方法與文獻</a>。</p>
-  <p>製作與聯絡：徐上哲｜<a href="mailto:jeffck10200980@gmail.com">jeffck10200980@gmail.com</a></p>
+  <p data-i18n="foot.maps">老地圖與航照：中央研究院人社中心 GIS 專題中心〈臺北市百年歷史地圖〉。今日底圖：© OpenStreetMap 貢獻者。</p>
+  <p data-i18n-html="foot.license">文字採 CC BY 4.0 授權；老地圖圖資的權利屬原典藏單位。每一則故事的出處列在該則下方，完整書目見<a href="about.html#refs">研究方法與文獻</a>。</p>
+  <p><span data-i18n="foot.contact">製作與聯絡：徐上哲</span>｜<a href="mailto:jeffck10200980@gmail.com">jeffck10200980@gmail.com</a></p>
 </footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="site.js?v=6"></script>
-<script src="home.js?v=6"></script>
+<script src="site.js?v=7"></script>
+<script src="home.js?v=7"></script>
 </body>
 </html>

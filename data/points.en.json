@@ -1,0 +1,275 @@
+{
+  "areas": [
+    {
+      "id": "jinzhou",
+      "name": "Jinzhou Social Housing",
+      "title": "Zhongshan District · Xinsheng N. Rd. Sec. 2",
+      "intro": "Tap a pin on the map, or pick a stop from the list below. Then use “Time Layers” to switch to an old map and see what the same street corner used to look like.",
+      "center": [
+        25.0585,
+        121.5268
+      ],
+      "zoom": 16,
+      "points": [
+        {
+          "home": true,
+          "no": 0,
+          "lat": 25.0595,
+          "lng": 121.5269,
+          "title": "A hundred years ago, there was a brewery under this housing estate",
+          "clue": "Overlay the 1937 map: on the site of the estate are five characters, “宮前造酒場” (Miyamae Brewery).",
+          "layer": "Taipei_3K_1937",
+          "body": [
+            "On 16 May 1920, Taiwan Seishu Kabushiki Kaisha (臺灣製酒株式會社, Taiwan Liquor-Making Co.), owned mainly by Taiwanese shareholders, was founded and built its works here. Its flagship product was an aged red rice wine (老紅酒) sold under the brand “Yellow Chrysanthemum” (黃菊). In 1922 the Taiwan Government-General introduced a liquor monopoly; the works were expropriated and became the Monopoly Bureau’s Miyamae Factory. From 1925 it switched to making white koji cakes (白粬, the starter used to brew rice wine), supplying roughly 40 to 50 percent of the Monopoly Bureau’s needs.",
+            "In December 1933 the Monopoly Bureau decided to close the factory: its liquor factories had switched to new brewing methods that no longer needed white koji. Production stopped at the end of January 1934. At 2 p.m. on 27 February, all workers were gathered in the canteen to hear the factory head announce the closure. The closure document contains one recommendation: the buildings were old and made of wood, and “should be rebuilt and used as staff housing.”",
+            "After production ended, the buildings served as an annex of the Monopoly Bureau’s rest lodge during the 1935 Taiwan Exposition, and then as a warehouse. Between 1941 and 1945 they housed a camphor-production pilot plant and a training institute for technical workers. After the war the site was taken over by the Tobacco and Wine Monopoly Bureau, which later built four-storey staff family housing here. When the bureau was restructured in 2002–2003, the families moved out and the land was handed to the National Property Bureau. The buildings stood empty for several years, were then demolished, and the site was for a time a car park.",
+            "On 17 February 2020, construction of Jinzhou Social Housing began on the same land: 20 storeys above ground, 387 homes, in Jusheng Village. The line in that document from about ninety years earlier, “used as staff housing”, has come true in a different way. Next time you walk into the estate, look at Linsen N. Rd. Ln. 399 on its west side: the brewery stood beside this slanting lane."
+          ],
+          "sources": [
+            {
+              "text": "〈臺北市地形測量原圖〉 [Topographic Survey Map of Taipei City] (c. 1937), in 「臺北市百年歷史地圖」 [Taipei Centennial Historical Maps], Center for GIS, Academia Sinica. The map is labelled 「宮前造酒場」 (Miyamae Brewery).",
+              "url": "https://gissrv4.sinica.edu.tw/gis/taipei.aspx"
+            },
+            {
+              "text": "《臺灣總督府專賣局》 [Records of the Monopoly Bureau of the Taiwan Government-General], Taiwan Historica: call nos. 00102441006 (Taiwan Seishu K.K.), 00102500002 (expropriation of the works), 00101055012 (abolition of the Miyamae branch factory, 1933), 00100938002 (report on the handling of workers after closure, 1934), 00103500004 (Exposition rest-lodge annex, 1935).",
+              "url": "https://onlinearchives.th.gov.tw/"
+            },
+            {
+              "text": "林小昇 (2011) 〈台北酒工場宮前分工場〉 [The Miyamae Branch of the Taipei Liquor Factory]. Source for the post-war staff housing and its demolition.",
+              "url": "https://linchunsheng.blogspot.com/2011/05/blog-post_31.html"
+            },
+            {
+              "text": "《聯合報》 [United Daily News], 《自由時報》 [Liberty Times], 《中國時報》 [China Times], reports of 2009-06-27: the former Monopoly Bureau staff housing left empty; site inspection by a city councillor and local residents."
+            },
+            {
+              "text": "Department of Urban Development, Taipei City Government: minutes of the public briefing on the Jinzhou St. public housing project, 2017-03-30; press release on the start of construction, 2020-02-17. Taipei Housing and Urban Regeneration Center (2026), joint rental application handbook."
+            }
+          ]
+        },
+        {
+          "no": 1,
+          "lat": 25.0604,
+          "lng": 121.528,
+          "title": "The water under Xinsheng N. Rd. is not the Liugong Canal",
+          "clue": "Stand at the Jinzhou St. junction and look north and south: Xinsheng N. Rd. is too straight to be a river. It never was one. It was dug by hand.",
+          "layer": "Taipei_aerialphoto_194504",
+          "body": [
+            "Many people believe the Liugong Canal runs under Xinsheng S. and N. Roads. Prof. Hung Chih-wen of the Department of Geography, National Taiwan Normal University, points out that it is actually “Special Drainage Channel No. 1”, dug in the Japanese era to let the city expand; it was also called the Horikawa (堀川). The roads on either side were called Horikawa-dōri and were 47 metres wide. The channel was already drawn in the 1932 city plan and was dug in the 1930s; sources disagree on the year it was finished.",
+            "Overlay the 1945 aerial photo and you can see it: a dead-straight channel cuts the city in two, with houses to the west and rice paddies to the east.",
+            "In 1982 the Xinsheng Elevated Road was completed above the channel, and it opened to traffic the following year. Today the water is still open to the sky north of Minzu E. Rd.; to the south it is covered beneath the viaduct. Next time you pass the Jinzhou St. junction, look for the underpass beneath the viaduct with its 3-metre height limit."
+          ],
+          "sources": [
+            {
+              "text": "曾韋禎 (2015-12-21) 〈新生南北路 師大教授：底是大排、非瑠公圳〉 [Xinsheng S. and N. Roads: NTNU professor says a drainage channel lies beneath, not the Liugong Canal], 《自由時報》 [Liberty Times].",
+              "url": "https://news.ltn.com.tw/news/politics/breakingnews/1546426"
+            },
+            {
+              "text": "US military aerial photograph (taken 1945-04-01), Center for GIS, Academia Sinica."
+            },
+            {
+              "text": "張自立 (2007) 《新生高架橋存廢與瑠公圳復原交通可行性分析》 [Traffic Feasibility of Removing the Xinsheng Elevated Road and Restoring the Liugong Canal], Taipei City Government staff self-initiated research report; 劉子立 (2014-11) 《臺北畫刊》 [Taipei Pictorial] no. 562.",
+              "url": "https://www.travel.taipei/zh-tw/pictorial/article/16711"
+            },
+            {
+              "text": "ETtoday (2015-03-27) 〈1 年 12 起車禍！遊覽車強過錦州橋涵洞〉 [12 crashes a year! Tour bus forces its way through the Jinzhou Bridge underpass].",
+              "url": "https://www.ettoday.net/news/20150327/484833.htm"
+            }
+          ]
+        },
+        {
+          "no": 2,
+          "lat": 25.0588,
+          "lng": 121.5259,
+          "title": "Why does this lane run at a slant?",
+          "clue": "The streets around here form a grid, except Linsen N. Rd. Ln. 399, which cuts across at an angle.",
+          "layer": "Taipei_3K_1937",
+          "body": [
+            "Overlay the 1937 map and the 1945 aerial photo: the slanting line is there on both, running in a different direction from the grid of streets around it. The brewery stood beside this lane, and the house numbers of the post-war Monopoly Bureau staff housing were also on this lane.",
+            "The lane does not follow the grid of the city plan. It looks like a trace left on the ground before the planned roads were laid out.",
+            "Next time you pass, notice how the buildings on both sides line up along the slant, and where the lane rejoins the grid."
+          ],
+          "sources": [
+            {
+              "text": "〈臺北市地形測量原圖〉 [Topographic Survey Map of Taipei City] (c. 1937) and US military aerial photograph (1945), Center for GIS, Academia Sinica.",
+              "url": "https://gissrv4.sinica.edu.tw/gis/taipei.aspx"
+            },
+            {
+              "text": "林小昇 (2011) 〈台北酒工場宮前分工場〉 [The Miyamae Branch of the Taipei Liquor Factory]. Source for the house numbers of the staff housing.",
+              "url": "https://linchunsheng.blogspot.com/2011/05/blog-post_31.html"
+            }
+          ]
+        },
+        {
+          "no": 3,
+          "lat": 25.0603,
+          "lng": 121.5302,
+          "title": "Across the road, it was still rice paddies in 1945",
+          "clue": "Cross Xinsheng N. Rd. from the estate and walk towards Jilin Rd.: today it is rows of apartment buildings.",
+          "layer": "Taipei_aerialphoto_194504",
+          "body": [
+            "In the 1945 aerial photo there are almost no buildings east of Xinsheng N. Rd., only rice paddies, a few traditional courtyard houses and a winding stream. By the 1958 topographic map, the grid around Jilin Rd. had already been drawn in the middle of the fields.",
+            "Within little more than a decade, farmland became city blocks. No public land readjustment was carried out here; the area was built up plot by plot as roads were opened.",
+            "Next time you walk the lanes off Jilin Rd., open the 1945 aerial photo alongside and look for where that stream used to flow."
+          ],
+          "sources": [
+            {
+              "text": "US military aerial photograph (taken 1945-04-01); 〈臺北市一千二百分之一地形圖〉 [Topographic Map of Taipei City, 1:1,200] (1958), Center for GIS, Academia Sinica.",
+              "url": "https://gissrv4.sinica.edu.tw/gis/taipei.aspx"
+            },
+            {
+              "text": "Land Development Agency, Department of Land Administration, Taipei City Government: overview of past urban land readjustment areas.",
+              "url": "https://lda.land.gov.taipei/ct.asp?xItem=4929235&ctNode=57007&mp=111011"
+            }
+          ]
+        },
+        {
+          "no": 4,
+          "lat": 25.0534,
+          "lng": 121.5258,
+          "title": "The torii in the park were once used to hang laundry",
+          "clue": "In the northeast corner of Linsen Park stand two stone torii gates, one large and one small.",
+          "layer": "Taipei_aerialphoto_1956",
+          "body": [
+            "In the Japanese era this was the Sanbanqiao Japanese Cemetery, where Akashi Motojirō, the seventh Governor-General, was buried. The 1932 city plan designated the area as land for Parks No. 14 and No. 15.",
+            "After 1949, military families and refugees from the Zhoushan Islands and Hainan Island built homes on the cemetery. Gravestones became building material; the pillars of the torii became supports for houses, and its crossbeam was used to hang laundry. This settlement was known as Kangle Village, with more than a thousand households.",
+            "On 4 March 1997 the settlement was demolished and turned into today’s Linsen Park and Kangle Park, sixty-five years after the land was set aside for parks. The torii were later moved back to their original spot."
+          ],
+          "sources": [
+            {
+              "text": "蔡錦堂 〈從三板橋日人墓園到林森康樂公園〉 [From the Sanbanqiao Japanese Cemetery to Linsen and Kangle Parks], National Taiwan Library.",
+              "url": "https://www.ntl.edu.tw/public/Attachment/81161601894.pdf"
+            },
+            {
+              "text": "林芬郁 (2020) 《公園地景百年流轉》 [A Century of Change in Park Landscapes], Owl Publishing (via a book excerpt on China Times News, 2020-04-24).",
+              "url": "https://www.chinatimes.com/hottopic/20200424001047-260804"
+            }
+          ]
+        },
+        {
+          "no": 5,
+          "lat": 25.0604,
+          "lng": 121.5246,
+          "title": "Jinzhou, Jilin, Changchun: street names borrowed from Shanghai",
+          "clue": "Look at the street signs nearby: Jinzhou St., Jilin Rd., Changchun Rd., Liaoning St., Songjiang Rd. They are all place names from Northeast China.",
+          "body": [
+            "Prof. Hung Chih-wen’s research shows that the person in charge of renaming Taipei’s streets after the war was Zheng Dingbang (鄭定邦), who came from Shanghai. He brought over Shanghai’s practice of naming streets after places in China, assigning names to Taipei’s four quadrants by compass direction, so names from Northeast China ended up in the northeast of the city. The new street names were announced in January 1947.",
+            "Next time you look at a street sign, notice that Jilin, Changchun, Liaoning and Songjiang all lie in the northeast of central Taipei, just as they do on a map of China."
+          ],
+          "sources": [
+            {
+              "text": "洪致文 (2016) 《像我們這樣的文化恐怖份子：文化資產與城市記憶守護筆記》 [Cultural Terrorists Like Us: Notes on Guarding Cultural Heritage and Urban Memory], Avanguard Publishing; excerpt published by Storm Media, 2016-12-15.",
+              "url": "https://www.storm.mg/lifestyle/194009"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fuguo",
+      "name": "Fuguo Social Housing",
+      "title": "Beitou District · Fuguo Rd. & Chengxin Rd.",
+      "intro": "Fuguo Social Housing lies within the Beitou-Shilin Technology Park; the old name of this area is Ruanqiao (軟橋). Use “Time Layers” to switch to the 1945 or 1963 aerial photo and see how the rivers used to run.",
+      "center": [
+        25.1005,
+        121.515
+      ],
+      "zoom": 15,
+      "points": [
+        {
+          "home": true,
+          "no": 0,
+          "lat": 25.1021,
+          "lng": 121.5139,
+          "title": "Where we live used to be called Ruanqiao, the “Soft Bridge”",
+          "clue": "Next to the estate are Ruanqiao St. and Ruanqiao Park, and the land section is also called Ruanqiao.",
+          "layer": "Taipei_aerialphoto_1963",
+          "body": [
+            "Fuguo Social Housing lies within the zone expropriated for the Beitou-Shilin Technology Park. The old place name here is Ruanqiao, part of Shipai. Before the expropriation, the park area was mostly farmland, tree nurseries and vegetable plots.",
+            "East of the estate is the Huangxi Creek. To the west, across an old channel of the Shuangxi River (today’s Zhoumei Xianzaigang Park), lies Zhoumei.",
+            "Next time you pass, notice the names on street signs and parks: Ruanqiao St. and Ruanqiao Park both come from that bridge."
+          ],
+          "sources": [
+            {
+              "text": "Beitou District Office, Taipei City: history of place names.",
+              "url": "https://btdo.gov.taipei/OpenData.aspx?SN=3C559C1836C4D5A0&ccms_cs=1"
+            },
+            {
+              "text": "Taipei City Government, detailed plan for the Beitou-Shilin Technology Park (2010)."
+            },
+            {
+              "text": "《北投區志》 [Beitou District Gazetteer]: Zhoumei Village is bounded on the east by the old Shuangxi channel, which separates it from Jianmin Village."
+            }
+          ]
+        },
+        {
+          "no": 1,
+          "lat": 25.1039,
+          "lng": 121.5193,
+          "title": "A bridge that swayed underfoot",
+          "clue": "Does the name plate on this bridge over the Huangxi Creek say “軟橋” (Ruanqiao) or “石牌橋” (Shipai Bridge)?",
+          "body": [
+            "According to the district office’s place-name records, Ruanqiao is this bridge over the Huangxi Creek linking Shilin and Beitou. Tradition says that in the Qing dynasty it was a wooden plank bridge that swayed when people and carts crossed, hence the name “soft bridge”; later it became the name of the nearby settlement.",
+            "After it was rebuilt in the Japanese era it was for a time called Shipai Bridge; according to news reports, the old name Ruanqiao was restored in 2022. When you reach the end of the bridge, check which name the plate shows today."
+          ],
+          "sources": [
+            {
+              "text": "Beitou District Office, Taipei City, history of place names: 「軟橋：即今磺溪上溝通士林、北投的石牌橋」 [“Ruanqiao: today’s Shipai Bridge over the Huangxi Creek, linking Shilin and Beitou”].",
+              "url": "https://btdo.gov.taipei/OpenData.aspx?SN=3C559C1836C4D5A0&ccms_cs=1"
+            },
+            {
+              "text": "張家瑋 (2025-05-21) 〈輝達總部選北士科！中研院公開 T17、T18 前世照 「軟橋」怎麼來？〉 [NVIDIA picks Beitou-Shilin Tech Park for HQ! Academia Sinica releases old images of T17 and T18; where does the name “Ruanqiao” come from?], NOWnews (reporting an explanation by the Center for GIS, Academia Sinica).",
+              "url": "https://www.nownews.com/news/6685944"
+            }
+          ]
+        },
+        {
+          "no": 2,
+          "lat": 25.1,
+          "lng": 121.5116,
+          "title": "Where does the name “Xianzaigang” come from?",
+          "clue": "The curving stretch of water in the park is an old channel of the Shuangxi River.",
+          "layer": "Taipei_aerialphoto_194504",
+          "body": [
+            "Zhoumei Xianzaigang Park was completed in 2016. The waterway in the park is an old channel of the Shuangxi River and also the boundary between Zhoumei Village and Jianmin Village. Today it doubles as the forebay of the Zhoumei Pumping Station: it holds back floodwater in heavy rain and is a wetland the rest of the time.",
+            "There really were clams (蜆仔, xianzai) in the river harbours here. The Beitou District Gazetteer records a legend of villagers going to “Wufengang” (五分港) to fish and gather clams. A thesis on Zhoumei also records residents’ memories: from the late Japanese era, raking for clams was a side occupation for many families, and Zhoumei alone had more than fifty sampans.",
+            "Next time you cross the park’s arched footbridge, look at the curving water below and imagine sampans raking for clams here."
+          ],
+          "sources": [
+            {
+              "text": "石翔銘 (2018-11-12) 〈智慧生態社區現場體驗－蜆仔港公園導覽〉 [Smart Eco-Community Field Visit: A Guided Tour of Xianzaigang Park], 《臺北地政》 [Taipei Land Administration] e-newsletter; 黃意涵 (2016-03-10) 〈洲美蜆仔港溼地公園 6 月開放〉 [Zhoumei Xianzaigang Wetland Park to open in June], 《中國時報》 [China Times].",
+              "url": "https://www.chinatimes.com/realtimenews/20160310000624-260503"
+            },
+            {
+              "text": "Beitou District Office, Taipei City, 《北投區志》 [Beitou District Gazetteer], vol. 4, 〈經濟篇〉 [Economy]."
+            },
+            {
+              "text": "丁萱 (2019) 《閾限聚落到都市社區—洲美開發安置歷程研究》 [From Liminal Settlement to Urban Community: The Development and Resettlement of Zhoumei], master’s thesis, Graduate Institute of Building and Planning, National Taiwan University.",
+              "url": "https://tdr.lib.ntu.edu.tw/handle/123456789/612"
+            }
+          ]
+        },
+        {
+          "no": 3,
+          "lat": 25.0961,
+          "lng": 121.5167,
+          "title": "The science museum stands on a former riverbed",
+          "clue": "Why is Jihe Rd. called Jihe (“Keelung River”) Road?",
+          "layer": "Taipei_aerialphoto_1963",
+          "body": [
+            "The Keelung River once made a large bend through Shilin. Work to straighten it began on 5 November 1964 and was completed on 31 July 1965: in nine months, 1,829 metres of new channel were dug.",
+            "The old channel was filled in and became today’s Jihe Rd.; the National Taiwan Science Education Center and the Taipei Children’s Amusement Park were built on land reclaimed from the old riverbed. Overlay the 1963 aerial photo and you can still see where the river used to run."
+          ],
+          "sources": [
+            {
+              "text": "林益生 (2015-12-04) 〈大台北防洪講古～士林夜市基河路以前是河道？〉 [Tales of Flood Control in Greater Taipei: Was Jihe Rd. by Shilin Night Market once a river?], Water Resources Agency e-newsletter, issue 0151.",
+              "url": "https://www.wra.gov.tw/epaper/Article_Detail.aspx?s=2414&n=30173"
+            },
+            {
+              "text": "Old aerial photographs of Taipei (1963), Center for GIS, Academia Sinica."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

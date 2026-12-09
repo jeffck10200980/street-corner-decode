@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-page="map">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -11,64 +11,67 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=11">
+<script src="i18n/strings.js?v=2"></script>
+<script src="i18n.js?v=2"></script>
 </head>
 <body class="page-map">
-<a class="skip" href="#main">跳到主要內容</a>
+<a class="skip" href="#main" data-i18n="skip">跳到主要內容</a>
 <header class="site-head">
-  <a class="brand" href="index.html" aria-label="街角解碼：社宅街區記憶共筆計畫 首頁">
+  <a class="brand" href="index.html" aria-label="街角解碼：社宅街區記憶共筆計畫 首頁" data-i18n-attr="aria-label:brand.aria">
     <svg class="logo" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="2" y="2" width="60" height="60" rx="11" fill="#a63d2f"/><g fill="none" stroke="#f6efe1" stroke-linecap="round"><path d="M25 9v46M9 39h46" stroke-width="5"/><path d="M36 9l19 17" stroke-width="3.5"/></g><circle cx="25" cy="39" r="13.5" fill="#f6efe1" stroke="#3a2a1e" stroke-width="4"/><path d="M25 27v24M13 39h24" fill="none" stroke="#a63d2f" stroke-width="4.5"/><path d="M35.5 49.5L50 56" fill="none" stroke="#3a2a1e" stroke-width="6" stroke-linecap="round"/></svg>
-    <span class="brand-name">街角解碼<span class="brand-sub"><span class="brand-colon">：</span>社宅街區記憶共筆計畫</span></span>
+    <span class="brand-name"><span data-i18n="brand.name">街角解碼</span><span class="brand-sub"><span class="brand-colon" data-i18n="brand.colon">：</span><span data-i18n="brand.sub">社宅街區記憶共筆計畫</span></span></span>
   </a>
-  <span class="page-name" aria-hidden="true">地圖走讀</span>
+  <span class="page-name" aria-hidden="true" data-i18n="nav.map">地圖走讀</span>
   <button class="menu-btn" id="menuBtn" type="button" aria-controls="siteNav" aria-expanded="false">
     <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-    <span>選單</span>
+    <span data-i18n="menu">選單</span>
   </button>
-  <nav class="site-nav" id="siteNav" aria-label="主要導覽">
+  <nav class="site-nav" id="siteNav" aria-label="主要導覽" data-i18n-attr="aria-label:nav.aria">
     <div class="nav-head">
-      <span class="brand-name">街角解碼<span class="brand-sub"><span class="brand-colon">：</span>社宅街區記憶共筆計畫</span></span>
-      <button class="nav-close" id="navClose" type="button" aria-label="關閉選單">
+      <span class="brand-name"><span data-i18n="brand.name">街角解碼</span><span class="brand-sub"><span class="brand-colon" data-i18n="brand.colon">：</span><span data-i18n="brand.sub">社宅街區記憶共筆計畫</span></span></span>
+      <button class="nav-close" id="navClose" type="button" aria-label="關閉選單" data-i18n-attr="aria-label:nav.close">
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
     </div>
     <ul>
-      <li><a href="index.html">首頁</a></li>
-      <li><a href="map.html" aria-current="page">地圖走讀</a></li>
-      <li><a href="timeline.html">街區脈絡</a></li>
-      <li><a href="about.html">研究方法與文獻</a></li>
+      <li><a data-i18n="nav.home" href="index.html">首頁</a></li>
+      <li><a data-i18n="nav.map" href="map.html" aria-current="page">地圖走讀</a></li>
+      <li><a data-i18n="nav.timeline" href="timeline.html">街區脈絡</a></li>
+      <li><a data-i18n="nav.about" href="about.html">研究方法與文獻</a></li>
     </ul>
+    <div class="lang" id="langMenu"></div>
   </nav>
   <div class="scrim" id="scrim"></div>
 </header>
 <main id="main" class="map-wrap">
-  <h1 class="sr-only">地圖走讀</h1>
-  <div class="areas" id="areas" role="group" aria-label="切換社宅街區"></div>
-  <div id="map" aria-label="地圖：點圖釘看該站的故事"></div>
+  <h1 class="sr-only" data-i18n="nav.map">地圖走讀</h1>
+  <div class="areas" id="areas" role="group" aria-label="切換社宅街區" data-i18n-attr="aria-label:map.areasAria"></div>
+  <div id="map" aria-label="地圖：點圖釘看該站的故事" data-i18n-attr="aria-label:map.aria"></div>
 
-  <section class="layers" aria-label="老地圖圖層">
+  <section class="layers" aria-label="老地圖圖層" data-i18n-attr="aria-label:map.layersAria">
     <div class="layers-head">
-      <strong>時光圖層</strong>
-      <span id="layerName">今日街道</span>
+      <strong data-i18n="map.layers">時光圖層</strong>
+      <span id="layerName" data-i18n="map.today">今日街道</span>
     </div>
-    <div class="chips" id="chips" role="group" aria-label="選擇年代"></div>
-    <label class="opacity">老地圖透明度
+    <div class="chips" id="chips" role="group" aria-label="選擇年代" data-i18n-attr="aria-label:map.chipsAria"></div>
+    <label class="opacity"><span data-i18n="map.opacity">老地圖透明度</span>
       <input type="range" id="opacity" min="0" max="100" value="85">
     </label>
     <p class="map-msg" id="mapMsg" role="status"></p>
   </section>
 
-  <aside class="panel" id="panel" aria-label="站點故事">
-    <div id="card" aria-live="polite"><p>載入中…</p></div>
+  <aside class="panel" id="panel" aria-label="站點故事" data-i18n-attr="aria-label:map.panelAria">
+    <div id="card" aria-live="polite"><p data-i18n="loading">載入中…</p></div>
     <div class="credits">
-      <p>老地圖與航照：中央研究院人社中心 GIS 專題中心〈臺北市百年歷史地圖〉。今日底圖：© OpenStreetMap 貢獻者。</p>
-      <p>文字採 CC BY 4.0 授權。完整書目見<a href="about.html#refs">研究方法與文獻</a>。</p>
-      <p>製作與聯絡：徐上哲｜<a href="mailto:jeffck10200980@gmail.com">jeffck10200980@gmail.com</a></p>
+      <p data-i18n="foot.maps">老地圖與航照：中央研究院人社中心 GIS 專題中心〈臺北市百年歷史地圖〉。今日底圖：© OpenStreetMap 貢獻者。</p>
+      <p data-i18n-html="map.license">文字採 CC BY 4.0 授權。完整書目見<a href="about.html#refs">研究方法與文獻</a>。</p>
+      <p><span data-i18n="foot.contact">製作與聯絡：徐上哲</span>｜<a href="mailto:jeffck10200980@gmail.com">jeffck10200980@gmail.com</a></p>
     </div>
   </aside>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="site.js?v=6"></script>
-<script src="app.js?v=6"></script>
+<script src="site.js?v=7"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>

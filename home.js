@@ -1,6 +1,7 @@
 /* 首頁：1937 年與今日的對照圖，以及兩個街區的站點目錄（資料來自 data/points.json）。 */
 (function () {
   'use strict';
+  var T = window.I18N.t;
   var esc = function (s) {
     return String(s).replace(/[&<>"]/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
@@ -20,7 +21,7 @@
     var now = L.map('cmapNow', opts).setView(CENTER, ZOOM);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(now);
     L.control.attribution({ prefix: false })
-      .addAttribution('&copy; OpenStreetMap 貢獻者｜老地圖：中央研究院 GIS 專題中心').addTo(now);
+      .addAttribution(T('home.attr')).addTo(now);
     var old = L.map('cmapOld', opts).setView(CENTER, ZOOM);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, opacity: 0.35 }).addTo(old);
     L.tileLayer('https://gis.sinica.edu.tw/taipei/file-exists.php?img={id}-{fmt}-{z}-{x}-{y}', {
@@ -28,7 +29,7 @@
     }).addTo(old);
     var home = L.divIcon({
       className: '', iconSize: [36, 36], iconAnchor: [18, 36],
-      html: '<div class="pin home-pin"><span>家</span></div>'
+      html: '<div class="pin home-pin"><span>' + T('pin.home') + '</span></div>'
     });
     L.marker([25.0595, 121.5269], { icon: home, interactive: false, keyboard: false }).addTo(now);
     L.marker([25.0595, 121.5269], { icon: home, interactive: false, keyboard: false }).addTo(old);
@@ -39,13 +40,13 @@
   }
 
   /* 站點目錄 */
-  fetch('data/points.json?v=6').then(function (r) { return r.json(); }).then(function (json) {
+  window.I18N.fetchData('points', 7).then(function (json) {
     json.areas.forEach(function (a) {
       var ol = document.querySelector('#blocks ol[data-area="' + a.id + '"]');
       if (!ol) return;
       ol.innerHTML = a.points.map(function (p, i) {
         return '<li><a href="map.html#' + a.id + '/' + i + (p.layer ? '/' + p.layer : '') + '">' +
-          '<span class="n' + (p.home ? ' home-pin' : '') + '" aria-hidden="true">' + (p.home ? '家' : p.no) + '</span>' +
+          '<span class="n' + (p.home ? ' home-pin' : '') + '" aria-hidden="true">' + (p.home ? T('pin.home') : p.no) + '</span>' +
           '<span>' + esc(p.title) + '</span></a></li>';
       }).join('');
     });
