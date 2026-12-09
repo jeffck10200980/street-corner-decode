@@ -23,7 +23,7 @@
     maxZoom: 19, attribution: '&copy; OpenStreetMap 貢獻者'
   }).addTo(map);
 
-  var overlay = null, currentLayer = LAYERS[0], data = null, area = null, markers = [];
+  var overlay = null, currentLayer = LAYERS[0], data = null, area = null, markers = [], booting = true;
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) {
     return String(s).replace(/[&<>"]/g, function (c) {
@@ -100,15 +100,26 @@
       });
       html += '</ol></div>';
     }
+    var idx = area.points.indexOf(p), prev = area.points[idx - 1], next = area.points[idx + 1];
+    html += '<div class="step">' +
+      (prev ? '<button type="button" id="goPrev">← 上一站</button>' : '<span></span>') +
+      (next ? '<button type="button" id="goNext">下一站 →</button>' : '<span></span>') + '</div>';
     html += '</div>';
     $('card').innerHTML = html;
     $('card').querySelector('.back').onclick = showList;
+    if (prev) $('goPrev').onclick = function () { showPoint(prev, true); };
+    if (next) $('goNext').onclick = function () { showPoint(next, true); };
+    history.replaceState(null, '', '#' + area.id + '/' + idx + (currentLayer.id ? '/' + currentLayer.id : ''));
     var t = $('tryLayer');
     if (t) t.onclick = function () {
       setLayer(LAYERS.filter(function (x) { return x.id === p.layer; })[0]);
     };
     if (fly) map.flyTo([p.lat, p.lng], Math.max(map.getZoom(), 17), { duration: 0.6 });
     $('panel').scrollTop = 0;
+    /* 手機是上下排列：點了圖釘就把故事卡捲進畫面；從卡片換站則捲回地圖 */
+    if (window.matchMedia('(max-width:820px)').matches && !booting) {
+      (fly ? $('map') : $('panel')).scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   }
 
   function setArea(a) {
@@ -127,9 +138,29 @@
     showList();
   }
 
+  /* 走讀時用：顯示自己現在的位置（只在本機顯示，不上傳） */
+  var me = null, meRing = null;
+  var Locate = L.Control.extend({
+    options: { position: 'topleft' },
+    onAdd: function () {
+      var b = L.DomUtil.create('button', 'leaflet-bar locate');
+      b.type = 'button'; b.title = '我在哪裡'; b.setAttribute('aria-label', '顯示我的位置'); b.textContent = '◎';
+      L.DomEvent.disableClickPropagation(b);
+      b.onclick = function () { map.locate({ setView: true, maxZoom: 18, enableHighAccuracy: true }); };
+      return b;
+    }
+  });
+  map.addControl(new Locate());
+  map.on('locationfound', function (e) {
+    if (me) { map.removeLayer(me); map.removeLayer(meRing); }
+    meRing = L.circle(e.latlng, { radius: e.accuracy, color: '#2f6f8f', weight: 1, fillOpacity: 0.12 }).addTo(map);
+    me = L.circleMarker(e.latlng, { radius: 7, color: '#fff', weight: 2, fillColor: '#2f6f8f', fillOpacity: 1 }).addTo(map);
+  });
+  map.on('locationerror', function () { alert('沒有取得定位。請確認瀏覽器已允許使用位置。'); });
+
   $('opacity').oninput = function () { if (overlay) overlay.setOpacity(this.value / 100); };
 
-  fetch('data/points.json?v=4').then(function (r) { return r.json(); }).then(function (json) {
+  fetch('data/points.json?v=5').then(function (r) { return r.json(); }).then(function (json) {
     data = json;
     data.areas.forEach(function (a) {
       var b = document.createElement('button');
@@ -149,6 +180,7 @@
       var l0 = LAYERS.filter(function (x) { return x.id === want[2]; })[0];
       if (l0) setLayer(l0);
     }
+    booting = false;
   }).catch(function () {
     $('card').innerHTML = '<p>資料載入失敗，請重新整理。</p>';
   });
