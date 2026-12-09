@@ -75,8 +75,8 @@
           "y": "1922",
           "t": "The liquor monopoly takes effect; the works are expropriated by the Monopoly Bureau and named the Miyamae Factory. In the same year, town names are reorganised and the site becomes part of Miyamae-chō.",
           "ref": [
-            2,
-            4
+            4,
+            27
           ]
         },
         {
@@ -115,14 +115,14 @@
           ]
         },
         {
-          "p": "In the same period, changes in brewing technology made the factory on the site disappear. A Monopoly Bureau document of December 1933 records that the liquor factories had switched to the amylo process (アミロ法), which uses a pure culture to convert starch to sugar, and that a new brewing method without white koji had also been developed, so white koji was “entirely unnecessary.” Production stopped at the end of January 1934. At 2 p.m. on 27 February, all workers were gathered in the branch factory’s canteen, where the factory head announced the closure and that everyone was dismissed. The document also contains a recommendation: the buildings were old and made of wood, and “should be rebuilt and used as staff housing.”",
+          "p": "In the same period, changes in brewing technology made the factory on the site disappear. A Monopoly Bureau document of December 1933 records that the more advanced liquor factories had switched to the amylo process (アミロ法), which uses a pure culture to convert starch to sugar, and that a new brewing method without white koji had also been developed, so white koji was “entirely unnecessary” (original: 「全ク不要トナレリ」). Production stopped at the end of January 1934. At 2 p.m. on 27 February, all workers were gathered in the branch factory’s canteen, where the factory head announced the closure and that everyone was dismissed. The document also contains a recommendation: the buildings were old and made of wood, and “should be rebuilt and used as staff housing” (original: 「改築模様替シテ職工宿舍ニ充當スルガ可ナラン」).",
           "ref": [
             5,
             9
           ]
         },
         {
-          "p": "After the factory closed, it served as an annex of the Monopoly Bureau’s rest lodge during the 1935 Taiwan Exposition, and then as a warehouse. From 1941 it housed a camphor-production pilot plant and a training institute for technical workers, used until 1945. The 1945 US aerial photo shows that the land east of the Horikawa was still rice paddies at the end of the war.",
+          "p": "After the factory closed, it served as an annex of the Monopoly Bureau’s rest lodge during the 1935 Taiwan Exposition, and then as a warehouse. From 1941 it housed a camphor-production pilot plant and a training institute for technical workers, used until 1944 and 1945 respectively. The 1945 US aerial photo shows that the land east of the Horikawa was still rice paddies at the end of the war.",
           "ref": [
             1,
             10
@@ -185,10 +185,10 @@
       "from": 1945,
       "to": 1975,
       "name": "Takeover, renaming and the US military consumer district",
-      "basis": "This period begins with the post-war takeover and the new street names announced in January 1947. Japanese-owned property was taken over by the Monopoly Bureau, streets were renamed after places in China, and from the 1950s the US military presence in Taiwan drove consumer business along Zhongshan N. Rd.",
+      "basis": "This period begins with the post-war takeover and the new street names announced in January 1947. Japanese-owned property was taken over by the Monopoly Bureau (renamed the Tobacco and Wine Monopoly Bureau in 1947), streets were renamed after places in China, and from the 1950s the US military presence in Taiwan drove consumer business along Zhongshan N. Rd.",
       "text": [
         {
-          "p": "The buildings of the Miyamae branch factory were taken over by the Taiwan Provincial Tobacco and Wine Monopoly Bureau; in 1948 the provincial government also approved leasing part of them to a private company. The bureau later built four-storey staff family housing here.",
+          "p": "The buildings of the Miyamae branch factory were taken over by the Monopoly Bureau (renamed the Taiwan Provincial Tobacco and Wine Monopoly Bureau in 1947); in 1948 the provincial government also approved leasing part of them to a private company. The bureau later built four-storey staff family housing here.",
           "ref": [
             11,
             12
@@ -546,6 +546,10 @@
     },
     {
       "text": "Kusenbach, M. (2003). Street phenomenology: The go-along as ethnographic research tool. Ethnography, 4(3), 455–485."
+    },
+    {
+      "text": "〈改正町名 台北市街圖〉 [Revised town names: street map of Taipei] (1922; the inner title notes “in force from 1 April 1922”). National Diet Library, Japan.",
+      "url": "https://ndlsearch.ndl.go.jp/books/R100000094-I219085"
     }
   ]
 }
